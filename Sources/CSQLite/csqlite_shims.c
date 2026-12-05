@@ -154,8 +154,7 @@ int csqlite_sqlite3_config_rowid_in_view(int *x)
 
 // MARK: - Database connection configuration
 
-static const char *const csqlite_maindbname_key = "csqlite_maindbname";
-
+static const char *csqlite_maindbname_key = "csqlite_maindbname";
 int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, const char *x)
 {
 	char *s = sqlite3_mprintf("%s", x);
