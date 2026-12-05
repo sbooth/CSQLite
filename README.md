@@ -31,12 +31,12 @@ The following traits are used to specify the build configuration and the default
 | DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS=1](https://sqlite.org/compile.html#default_wal_synchronous) |
 | LIKE_DOESNT_MATCH_BLOBS | Y | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
 | LIMIT_EXPR_DEPTH | | [SQLITE_MAX_EXPR_DEPTH](https://sqlite.org/limits.html#max_expr_depth) |
-| OMIT_DECLTYPE | Y | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) |
-| OMIT_DEPRECATED | Y | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) |
-| OMIT_PROGRESS_CALLBACK | Y | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) |
-| OMIT_SHARED_CACHE | Y | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) |
+| DECLTYPE | | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) omitted |
+| DEPRECATED | | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) omitted |
+| PROGRESS_CALLBACK | | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) omitted |
+| SHARED_CACHE | | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) omitted |
 | USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) |
-| OMIT_AUTOINIT | Y | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) |
+| AUTOINIT | | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) omitted |
 | STRICT_SUBTYPE_1 | Y | [SQLITE_STRICT_SUBTYPE=1](https://sqlite.org/compile.html#strict_subtype) |
 
 #### [Double-Quoted Strings](https://sqlite.org/quirks.html#dblquote)
@@ -56,6 +56,12 @@ The SQLite default is `SQLITE_THREADSAFE=1` but the SQLite recommended value is 
 Without the `LIMIT_EXPR_DEPTH` trait SQLite is built with `SQLITE_MAX_EXPR_DEPTH=0`, which compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable the trait if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
 
 The SQLite default is `SQLITE_MAX_EXPR_DEPTH=1000` but the SQLite recommended value is `SQLITE_MAX_EXPR_DEPTH=0`.
+
+#### [Omitted Features](https://sqlite.org/compile.html#_options_to_omit_features)
+
+Without the `DECLTYPE`, `DEPRECATED`, `PROGRESS_CALLBACK`, `SHARED_CACHE`, and `AUTOINIT` traits the corresponding `SQLITE_OMIT_` option is defined and the feature is omitted. Enable a trait to include the feature; if any package in the dependency graph enables it, it is included. `ENABLE_COLUMN_METADATA` enables `DECLTYPE` since SQLite does not allow `SQLITE_OMIT_DECLTYPE` with `SQLITE_ENABLE_COLUMN_METADATA`.
+
+Without `AUTOINIT`, `sqlite3_initialize()` must be called before using SQLite.
 
 ### Features
 

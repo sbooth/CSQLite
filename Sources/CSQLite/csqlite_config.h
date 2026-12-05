@@ -63,3 +63,25 @@
 #if !defined(CSQLITE_TRAIT_LIMIT_EXPR_DEPTH) && !defined(SQLITE_MAX_EXPR_DEPTH)
 # define SQLITE_MAX_EXPR_DEPTH 0
 #endif
+
+/*
+ ** Omitted features: each SQLITE_OMIT_ option is defined unless a package
+ ** in the graph enables the corresponding trait to include the feature.
+ ** An explicit -DSQLITE_OMIT_ (e.g. via `swift build -Xcc`) is left as is.
+ ** See https://sqlite.org/compile.html#_options_to_omit_features
+ */
+#if !defined(CSQLITE_TRAIT_DECLTYPE) && !defined(SQLITE_OMIT_DECLTYPE)
+# define SQLITE_OMIT_DECLTYPE 1
+#endif
+#if !defined(CSQLITE_TRAIT_DEPRECATED) && !defined(SQLITE_OMIT_DEPRECATED)
+# define SQLITE_OMIT_DEPRECATED 1
+#endif
+#if !defined(CSQLITE_TRAIT_PROGRESS_CALLBACK) && !defined(SQLITE_OMIT_PROGRESS_CALLBACK)
+# define SQLITE_OMIT_PROGRESS_CALLBACK 1
+#endif
+#if !defined(CSQLITE_TRAIT_SHARED_CACHE) && !defined(SQLITE_OMIT_SHARED_CACHE)
+# define SQLITE_OMIT_SHARED_CACHE 1
+#endif
+#if !defined(CSQLITE_TRAIT_AUTOINIT) && !defined(SQLITE_OMIT_AUTOINIT)
+# define SQLITE_OMIT_AUTOINIT 1
+#endif

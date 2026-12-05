@@ -20,7 +20,7 @@ import Testing
 @MainActor
 #endif
 @Suite struct CSQLiteFeatureTests {
-#if swift(<6.1) || OMIT_AUTOINIT
+#if swift(<6.1) || !AUTOINIT
 	init() throws {
 		// It's necessary to call sqlite3_initialize() since SQLITE_OMIT_AUTOINIT is defined
 		try #require(sqlite3_initialize() == SQLITE_OK)
@@ -56,6 +56,35 @@ import Testing
 		_ = sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, 10)
 		#expect(sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, -1) == 0)
 		#expect(prepareNestedExpression(db, depth: 50) == SQLITE_OK)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
+#if swift(>=6.1) && DECLTYPE
+	@Test func declType() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		#expect(sqlite3_exec(db, "create table t1(a VARCHAR(10));", nil, nil, nil) == SQLITE_OK)
+
+		var stmt: OpaquePointer?
+		#expect(sqlite3_prepare_v2(db, "select a from t1;", -1, &stmt, nil) == SQLITE_OK)
+		#expect(String(cString: sqlite3_column_decltype(stmt, 0)) == "VARCHAR(10)")
+
+		#expect(sqlite3_finalize(stmt) == SQLITE_OK)
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
+#if swift(>=6.1) && PROGRESS_CALLBACK
+	@Test func progressCallback() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		// Interrupt a long-running query from the progress handler
+		sqlite3_progress_handler(db, 100, { _ in 1 }, nil)
+		#expect(sqlite3_exec(db, "with recursive c(x) as (select 1 union all select x+1 from c) select count(*) from c;", nil, nil, nil) == SQLITE_INTERRUPT)
 
 		#expect(sqlite3_close(db) == SQLITE_OK)
 	}

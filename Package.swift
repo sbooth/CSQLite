@@ -37,17 +37,17 @@ let compileTimeOptions: [CSetting] = [
 	// https://sqlite.org/limits.html#max_expr_depth
 	.define("CSQLITE_TRAIT_LIMIT_EXPR_DEPTH", .when(traits: ["LIMIT_EXPR_DEPTH"])),
 	// https://sqlite.org/compile.html#omit_decltype
-	.define("SQLITE_OMIT_DECLTYPE", .when(traits: ["OMIT_DECLTYPE"])),
+	.define("CSQLITE_TRAIT_DECLTYPE", .when(traits: ["DECLTYPE"])),
 	// https://sqlite.org/compile.html#omit_deprecated
-	.define("SQLITE_OMIT_DEPRECATED", .when(traits: ["OMIT_DEPRECATED"])),
+	.define("CSQLITE_TRAIT_DEPRECATED", .when(traits: ["DEPRECATED"])),
 	// https://sqlite.org/compile.html#omit_progress_callback
-	.define("SQLITE_OMIT_PROGRESS_CALLBACK", .when(traits: ["OMIT_PROGRESS_CALLBACK"])),
+	.define("CSQLITE_TRAIT_PROGRESS_CALLBACK", .when(traits: ["PROGRESS_CALLBACK"])),
 	// https://sqlite.org/compile.html#omit_shared_cache
-	.define("SQLITE_OMIT_SHARED_CACHE", .when(traits: ["OMIT_SHARED_CACHE"])),
+	.define("CSQLITE_TRAIT_SHARED_CACHE", .when(traits: ["SHARED_CACHE"])),
 	// https://sqlite.org/compile.html#use_alloca
 	.define("SQLITE_USE_ALLOCA", .when(traits: ["USE_ALLOCA"])),
 	// https://sqlite.org/compile.html#omit_autoinit
-	.define("SQLITE_OMIT_AUTOINIT", .when(traits: ["OMIT_AUTOINIT"])),
+	.define("CSQLITE_TRAIT_AUTOINIT", .when(traits: ["AUTOINIT"])),
 	// https://sqlite.org/compile.html#strict_subtype
 	.define("SQLITE_STRICT_SUBTYPE", to: "1", .when(traits: ["STRICT_SUBTYPE_1"])),
 ]
@@ -148,28 +148,28 @@ let package = Package(
 			description: "Enable checking of the expression tree depth (default SQLITE_MAX_EXPR_DEPTH). Without this trait SQLITE_MAX_EXPR_DEPTH=0"
 		),
 		.trait(
-			name: "OMIT_DECLTYPE",
-			description: "Omit the ability to return the declared type of columns"
+			name: "DECLTYPE",
+			description: "Include the ability to return the declared type of columns (sqlite3_column_decltype). Without this trait SQLITE_OMIT_DECLTYPE is defined"
 		),
 		.trait(
-			name: "OMIT_DEPRECATED",
-			description: "Omit deprecated interfaces and features"
+			name: "DEPRECATED",
+			description: "Include deprecated interfaces and features. Without this trait SQLITE_OMIT_DEPRECATED is defined"
 		),
 		.trait(
-			name: "OMIT_PROGRESS_CALLBACK",
-			description: "Omit progress callback"
+			name: "PROGRESS_CALLBACK",
+			description: "Include the progress callback (sqlite3_progress_handler). Without this trait SQLITE_OMIT_PROGRESS_CALLBACK is defined"
 		),
 		.trait(
-			name: "OMIT_SHARED_CACHE",
-			description: "Omit shared cache support"
+			name: "SHARED_CACHE",
+			description: "Include shared cache support. Without this trait SQLITE_OMIT_SHARED_CACHE is defined"
 		),
 		.trait(
 			name: "USE_ALLOCA",
 			description: "Use alloca to dynamically allocate temporary stack space"
 		),
 		.trait(
-			name: "OMIT_AUTOINIT",
-			description: "Omit automatic library initialization"
+			name: "AUTOINIT",
+			description: "Include automatic library initialization. Without this trait SQLITE_OMIT_AUTOINIT is defined"
 		),
 		.trait(
 			name: "STRICT_SUBTYPE_1",
@@ -186,7 +186,10 @@ let package = Package(
 		),
 		.trait(
 			name: "ENABLE_COLUMN_METADATA",
-			description: "Enables column and table metadata functions"
+			description: "Enables column and table metadata functions",
+			enabledTraits: [
+				"DECLTYPE",
+			]
 		),
 		.trait(
 			name: "ENABLE_DBPAGE_VTAB",
@@ -252,11 +255,6 @@ let package = Package(
 			"DEFAULT_MEMSTATUS_0",
 			"DEFAULT_WAL_SYNCHRONOUS_1",
 			"LIKE_DOESNT_MATCH_BLOBS",
-			"OMIT_DECLTYPE",
-			"OMIT_DEPRECATED",
-			"OMIT_PROGRESS_CALLBACK",
-			"OMIT_SHARED_CACHE",
-			"OMIT_AUTOINIT",
 			"STRICT_SUBTYPE_1",
 			"ENABLE_CARRAY",
 			"ENABLE_FTS5",
