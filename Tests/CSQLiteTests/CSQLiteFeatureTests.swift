@@ -16,16 +16,121 @@
 import Testing
 @testable import CSQLite
 
-#if swift(<6.1) || THREADSAFE_0
+#if swift(<6.1) || !(THREADSAFE_MULTITHREAD || THREADSAFE_SERIALIZED)
 @MainActor
 #endif
 @Suite struct CSQLiteFeatureTests {
-#if swift(<6.1) || OMIT_AUTOINIT
+#if swift(<6.1) || !AUTOINIT
 	init() throws {
 		// It's necessary to call sqlite3_initialize() since SQLITE_OMIT_AUTOINIT is defined
 		try #require(sqlite3_initialize() == SQLITE_OK)
 	}
 #endif
+
+	/// Returns the result code of preparing `select 1+(1+(...))` nested `depth` levels deep
+	func prepareNestedExpression(_ db: OpaquePointer?, depth: Int) -> Int32 {
+		let sql = "select " + String(repeating: "1+(", count: depth) + "1" + String(repeating: ")", count: depth) + ";"
+		var stmt: OpaquePointer?
+		let rc = sqlite3_prepare_v2(db, sql, -1, &stmt, nil)
+		sqlite3_finalize(stmt)
+		return rc
+	}
+
+#if swift(>=6.1) && LIMIT_EXPR_DEPTH
+	@Test func exprDepthLimit() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		_ = sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, 10)
+		#expect(sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, -1) == 10)
+		#expect(prepareNestedExpression(db, depth: 5) == SQLITE_OK)
+		#expect(prepareNestedExpression(db, depth: 50) == SQLITE_ERROR)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#else
+	@Test func noExprDepthLimit() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		_ = sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, 10)
+		#expect(sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, -1) == 0)
+		#expect(prepareNestedExpression(db, depth: 50) == SQLITE_OK)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
+#if swift(>=6.1) && DECLTYPE
+	@Test func declType() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		#expect(sqlite3_exec(db, "create table t1(a VARCHAR(10));", nil, nil, nil) == SQLITE_OK)
+
+		var stmt: OpaquePointer?
+		#expect(sqlite3_prepare_v2(db, "select a from t1;", -1, &stmt, nil) == SQLITE_OK)
+		#expect(String(cString: sqlite3_column_decltype(stmt, 0)) == "VARCHAR(10)")
+
+		#expect(sqlite3_finalize(stmt) == SQLITE_OK)
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
+#if swift(>=6.1) && PROGRESS_CALLBACK
+	@Test func progressCallback() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		// Interrupt a long-running query from the progress handler
+		sqlite3_progress_handler(db, 100, { _ in 1 }, nil)
+		#expect(sqlite3_exec(db, "with recursive c(x) as (select 1 union all select x+1 from c) select count(*) from c;", nil, nil, nil) == SQLITE_INTERRUPT)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
+	@Test func likeBlobs() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		// x'616263' is the BLOB 'abc'
+		var stmt: OpaquePointer?
+		#expect(sqlite3_prepare_v2(db, "select x'616263' like 'abc', x'616263' glob 'abc';", -1, &stmt, nil) == SQLITE_OK)
+		#expect(sqlite3_step(stmt) == SQLITE_ROW)
+#if swift(>=6.1) && LIKE_MATCHES_BLOBS
+		let expected: Int32 = 1
+#else
+		let expected: Int32 = 0
+#endif
+		#expect(sqlite3_column_int(stmt, 0) == expected)
+		#expect(sqlite3_column_int(stmt, 1) == expected)
+
+		#expect(sqlite3_finalize(stmt) == SQLITE_OK)
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+
+	@Test func resultSubtype() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		// Functions that call sqlite3_result_subtype(), registered with and without SQLITE_RESULT_SUBTYPE
+		let setSubtype: @convention(c) (OpaquePointer?, Int32, UnsafeMutablePointer<OpaquePointer?>?) -> Void = { context, _, _ in
+			sqlite3_result_int(context, 1)
+			sqlite3_result_subtype(context, 74)
+		}
+		#expect(sqlite3_create_function(db, "flagged", 0, SQLITE_UTF8 | SQLITE_RESULT_SUBTYPE, nil, setSubtype, nil, nil) == SQLITE_OK)
+		#expect(sqlite3_create_function(db, "unflagged", 0, SQLITE_UTF8, nil, setSubtype, nil, nil) == SQLITE_OK)
+
+		#expect(sqlite3_exec(db, "select flagged();", nil, nil, nil) == SQLITE_OK)
+#if swift(>=6.1) && NON_STRICT_SUBTYPE
+		#expect(sqlite3_exec(db, "select unflagged();", nil, nil, nil) == SQLITE_OK)
+#else
+		#expect(sqlite3_exec(db, "select unflagged();", nil, nil, nil) == SQLITE_ERROR)
+#endif
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
 
 #if swift(<6.1) || ENABLE_CARRAY
 	@Test func carray() {

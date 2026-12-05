@@ -16,11 +16,11 @@
 import Testing
 @testable import CSQLite
 
-#if swift(<6.1) || THREADSAFE_0
+#if swift(<6.1) || !(THREADSAFE_MULTITHREAD || THREADSAFE_SERIALIZED)
 @MainActor
 #endif
 @Suite struct CSQLiteBasicTests {
-#if swift(<6.1) || OMIT_AUTOINIT
+#if swift(<6.1) || !AUTOINIT
 	init() throws {
 		// It's necessary to call sqlite3_initialize() since SQLITE_OMIT_AUTOINIT is defined
 		try #require(sqlite3_initialize() == SQLITE_OK)

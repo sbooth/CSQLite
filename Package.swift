@@ -1,5 +1,4 @@
 // swift-tools-version:6.1
-// The swift-tools-version declares the minimum version of Swift required to build this package.
 
 /*
  ** 2022-02-25
@@ -21,37 +20,35 @@ import PackageDescription
 /// Compile-time options
 /// - seealso: [Recommended Compile-time Options](https://sqlite.org/compile.html#recommended_compile_time_options)
 let compileTimeOptions: [CSetting] = [
+	.define("SQLITE_CUSTOM_INCLUDE", to: "csqlite_config.h"),
 	// https://sqlite.org/compile.html#dqs
-	.define("SQLITE_DQS", to: "0", .when(traits: ["DQS_0"])),
-	.define("SQLITE_DQS", to: "1", .when(traits: ["DQS_1"])),
-	.define("SQLITE_DQS", to: "2", .when(traits: ["DQS_2"])),
-	.define("SQLITE_DQS", to: "3", .when(traits: ["DQS_3"])),
+	.define("CSQLITE_TRAIT_DQS_DML", .when(traits: ["DQS_DML"])),
+	.define("CSQLITE_TRAIT_DQS_DDL", .when(traits: ["DQS_DDL"])),
 	// https://sqlite.org/compile.html#threadsafe
-	.define("SQLITE_THREADSAFE", to: "0", .when(traits: ["THREADSAFE_0"])),
-	.define("SQLITE_THREADSAFE", to: "1", .when(traits: ["THREADSAFE_1"])),
-	.define("SQLITE_THREADSAFE", to: "2", .when(traits: ["THREADSAFE_2"])),
+	.define("CSQLITE_TRAIT_THREADSAFE_MULTITHREAD", .when(traits: ["THREADSAFE_MULTITHREAD"])),
+	.define("CSQLITE_TRAIT_THREADSAFE_SERIALIZED", .when(traits: ["THREADSAFE_SERIALIZED"])),
 	// https://sqlite.org/compile.html#default_memstatus
-	.define("SQLITE_DEFAULT_MEMSTATUS", to: "0", .when(traits: ["DEFAULT_MEMSTATUS_0"])),
+	.define("CSQLITE_TRAIT_DEFAULT_MEMSTATUS_0", .when(traits: ["DEFAULT_MEMSTATUS_0"])),
 	// https://sqlite.org/compile.html#default_wal_synchronous
-	.define("SQLITE_DEFAULT_WAL_SYNCHRONOUS", to: "1", .when(traits: ["DEFAULT_WAL_SYNCHRONOUS_1"])),
+	.define("CSQLITE_TRAIT_DEFAULT_WAL_SYNCHRONOUS_1", .when(traits: ["DEFAULT_WAL_SYNCHRONOUS_1"])),
 	// https://sqlite.org/compile.html#like_doesnt_match_blobs
-	.define("SQLITE_LIKE_DOESNT_MATCH_BLOBS", .when(traits: ["LIKE_DOESNT_MATCH_BLOBS"])),
+	.define("CSQLITE_TRAIT_LIKE_MATCHES_BLOBS", .when(traits: ["LIKE_MATCHES_BLOBS"])),
 	// https://sqlite.org/limits.html#max_expr_depth
-	.define("SQLITE_MAX_EXPR_DEPTH", to: "0", .when(traits: ["MAX_EXPR_DEPTH_0"])),
+	.define("CSQLITE_TRAIT_LIMIT_EXPR_DEPTH", .when(traits: ["LIMIT_EXPR_DEPTH"])),
 	// https://sqlite.org/compile.html#omit_decltype
-	.define("SQLITE_OMIT_DECLTYPE", .when(traits: ["OMIT_DECLTYPE"])),
+	.define("CSQLITE_TRAIT_DECLTYPE", .when(traits: ["DECLTYPE"])),
 	// https://sqlite.org/compile.html#omit_deprecated
-	.define("SQLITE_OMIT_DEPRECATED", .when(traits: ["OMIT_DEPRECATED"])),
+	.define("CSQLITE_TRAIT_DEPRECATED", .when(traits: ["DEPRECATED"])),
 	// https://sqlite.org/compile.html#omit_progress_callback
-	.define("SQLITE_OMIT_PROGRESS_CALLBACK", .when(traits: ["OMIT_PROGRESS_CALLBACK"])),
+	.define("CSQLITE_TRAIT_PROGRESS_CALLBACK", .when(traits: ["PROGRESS_CALLBACK"])),
 	// https://sqlite.org/compile.html#omit_shared_cache
-	.define("SQLITE_OMIT_SHARED_CACHE", .when(traits: ["OMIT_SHARED_CACHE"])),
+	.define("CSQLITE_TRAIT_SHARED_CACHE", .when(traits: ["SHARED_CACHE"])),
 	// https://sqlite.org/compile.html#use_alloca
-	.define("SQLITE_USE_ALLOCA", .when(traits: ["USE_ALLOCA"])),
+	.define("CSQLITE_TRAIT_USE_ALLOCA", .when(traits: ["USE_ALLOCA"])),
 	// https://sqlite.org/compile.html#omit_autoinit
-	.define("SQLITE_OMIT_AUTOINIT", .when(traits: ["OMIT_AUTOINIT"])),
+	.define("CSQLITE_TRAIT_AUTOINIT", .when(traits: ["AUTOINIT"])),
 	// https://sqlite.org/compile.html#strict_subtype
-	.define("SQLITE_STRICT_SUBTYPE", to: "1", .when(traits: ["STRICT_SUBTYPE_1"])),
+	.define("CSQLITE_TRAIT_NON_STRICT_SUBTYPE", .when(traits: ["NON_STRICT_SUBTYPE"])),
 ]
 
 /// Platform configuration
@@ -68,6 +65,11 @@ let platformConfiguration: [CSetting] = [
 /// Features
 /// - seealso: [Options To Enable Features Normally Turned Off](https://sqlite.org/compile.html#_options_to_enable_features_normally_turned_off)
 let features: [CSetting] = [
+	// These are passed with -D rather than resolved in csqlite_config.h because
+	// sqlite3.h and the bundled extensions also test some of them (for example
+	// SQLITE_ENABLE_SESSION and SQLITE_ENABLE_MATH_FUNCTIONS), and the header is
+	// only included by sqlite3.c.
+
 	// https://sqlite.org/bytecodevtab.html
 	.define("SQLITE_ENABLE_BYTECODE_VTAB", .when(traits: ["ENABLE_BYTECODE_VTAB"])),
 	// https://sqlite.org/carray.html
@@ -118,32 +120,20 @@ let package = Package(
 	traits: [
 		// Compile-time options
 		.trait(
-			name: "DQS_0",
-			description: "Disallow double-quoted string literals in DDL and DML"
+			name: "DQS_DML",
+			description: "Allow double-quoted string literals in DML statements by default (SQLITE_DBCONFIG_DQS_DML)"
 		),
 		.trait(
-			name: "DQS_1",
-			description: "Disallow double-quoted strings in DDL, allow in DML"
+			name: "DQS_DDL",
+			description: "Allow double-quoted string literals in DDL statements by default (SQLITE_DBCONFIG_DQS_DDL)"
 		),
 		.trait(
-			name: "DQS_2",
-			description: "Allow double-quoted strings in DDL, disallow in DML"
+			name: "THREADSAFE_MULTITHREAD",
+			description: "The library may be safely used from multiple threads but individual database connections can only be used by a single thread at a time (SQLITE_THREADSAFE=2)"
 		),
 		.trait(
-			name: "DQS_3",
-			description: "Allow double-quoted strings in DDL and DML"
-		),
-		.trait(
-			name: "THREADSAFE_0",
-			description: "Omit all mutex and thread-safety logic"
-		),
-		.trait(
-			name: "THREADSAFE_1",
-			description: "The library may be safely used from multiple threads (serialized mode)"
-		),
-		.trait(
-			name: "THREADSAFE_2",
-			description: "The library may be safely used from multiple threads but individual database connections can only be used by a single thread at a time (multi-thread mode)"
+			name: "THREADSAFE_SERIALIZED",
+			description: "The library may be safely used from multiple threads (SQLITE_THREADSAFE=1)"
 		),
 		.trait(
 			name: "DEFAULT_MEMSTATUS_0",
@@ -154,40 +144,40 @@ let package = Package(
 			description: "Use synchronous=NORMAL in WAL mode by default"
 		),
 		.trait(
-			name: "LIKE_DOESNT_MATCH_BLOBS",
-			description: "Don't allow BLOB operands to LIKE and GLOB operators"
+			name: "LIKE_MATCHES_BLOBS",
+			description: "Allow BLOB operands to LIKE and GLOB operators. Without this trait SQLITE_LIKE_DOESNT_MATCH_BLOBS is defined"
 		),
 		.trait(
-			name: "MAX_EXPR_DEPTH_0",
-			description: "Disable all checking of the expression parse-tree depth"
+			name: "LIMIT_EXPR_DEPTH",
+			description: "Enable checking of the expression tree depth (default SQLITE_MAX_EXPR_DEPTH). Without this trait SQLITE_MAX_EXPR_DEPTH=0"
 		),
 		.trait(
-			name: "OMIT_DECLTYPE",
-			description: "Omit the ability to return the declared type of columns"
+			name: "DECLTYPE",
+			description: "Include the ability to return the declared type of columns (sqlite3_column_decltype). Without this trait SQLITE_OMIT_DECLTYPE is defined"
 		),
 		.trait(
-			name: "OMIT_DEPRECATED",
-			description: "Omit deprecated interfaces and features"
+			name: "DEPRECATED",
+			description: "Include deprecated interfaces and features. Without this trait SQLITE_OMIT_DEPRECATED is defined"
 		),
 		.trait(
-			name: "OMIT_PROGRESS_CALLBACK",
-			description: "Omit progress callback"
+			name: "PROGRESS_CALLBACK",
+			description: "Include the progress callback (sqlite3_progress_handler). Without this trait SQLITE_OMIT_PROGRESS_CALLBACK is defined"
 		),
 		.trait(
-			name: "OMIT_SHARED_CACHE",
-			description: "Omit shared cache support"
+			name: "SHARED_CACHE",
+			description: "Include shared cache support. Without this trait SQLITE_OMIT_SHARED_CACHE is defined"
 		),
 		.trait(
 			name: "USE_ALLOCA",
 			description: "Use alloca to dynamically allocate temporary stack space"
 		),
 		.trait(
-			name: "OMIT_AUTOINIT",
-			description: "Omit automatic library initialization"
+			name: "AUTOINIT",
+			description: "Include automatic library initialization. Without this trait SQLITE_OMIT_AUTOINIT is defined"
 		),
 		.trait(
-			name: "STRICT_SUBTYPE_1",
-			description: "Cause application-defined SQL functions not registered with the SQLITE_RESULT_SUBTYPE property to raise an error when invoking sqlite3_result_subtype"
+			name: "NON_STRICT_SUBTYPE",
+			description: "Allow application-defined SQL functions not registered with the SQLITE_RESULT_SUBTYPE property to invoke sqlite3_result_subtype. Without this trait SQLITE_STRICT_SUBTYPE=1"
 		),
 		// Features
 		.trait(
@@ -200,7 +190,10 @@ let package = Package(
 		),
 		.trait(
 			name: "ENABLE_COLUMN_METADATA",
-			description: "Enables column and table metadata functions"
+			description: "Enables column and table metadata functions",
+			enabledTraits: [
+				"DECLTYPE",
+			]
 		),
 		.trait(
 			name: "ENABLE_DBPAGE_VTAB",
@@ -263,18 +256,8 @@ let package = Package(
 		),
 		// Default traits
 		.default(enabledTraits: [
-			"DQS_0",
-			"THREADSAFE_0",
 			"DEFAULT_MEMSTATUS_0",
 			"DEFAULT_WAL_SYNCHRONOUS_1",
-			"LIKE_DOESNT_MATCH_BLOBS",
-			"MAX_EXPR_DEPTH_0",
-			"OMIT_DECLTYPE",
-			"OMIT_DEPRECATED",
-			"OMIT_PROGRESS_CALLBACK",
-			"OMIT_SHARED_CACHE",
-			"OMIT_AUTOINIT",
-			"STRICT_SUBTYPE_1",
 			"ENABLE_CARRAY",
 			"ENABLE_FTS5",
 			"ENABLE_MATH_FUNCTIONS",

@@ -19,48 +19,71 @@ For Swift 6.1 and later the build configuration and features may be customized u
 
 ### Compile-Time Options
 
-The following traits are used to specify the build configuration and the defaults reflect the SQLite [recommended compile-time options](https://sqlite.org/compile.html#recommended_compile_time_options):
-
-| Package Trait | Default | SQLite Compile-Time Option |
-| --- | :---: | --- |
-| DQS_0 | Y | [SQLITE_DQS=0](https://sqlite.org/compile.html#dqs) |
-| DQS_1 | | [SQLITE_DQS=1](https://sqlite.org/compile.html#dqs) |
-| DQS_2 | | [SQLITE_DQS=2](https://sqlite.org/compile.html#dqs) |
-| DQS_3 | | [SQLITE_DQS=3](https://sqlite.org/compile.html#dqs) |
-| THREADSAFE_0 | Y | [SQLITE_THREADSAFE=0](https://sqlite.org/compile.html#threadsafe) |
-| THREADSAFE_1 | | [SQLITE_THREADSAFE=1](https://sqlite.org/compile.html#threadsafe) |
-| THREADSAFE_2 | | [SQLITE_THREADSAFE=2](https://sqlite.org/compile.html#threadsafe) |
-| DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS=0](https://sqlite.org/compile.html#default_memstatus) |
-| DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS=1](https://sqlite.org/compile.html#default_wal_synchronous) |
-| LIKE_DOESNT_MATCH_BLOBS | Y | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
-| MAX_EXPR_DEPTH_0 | Y | [SQLITE_MAX_EXPR_DEPTH=0](https://sqlite.org/compile.html#max_expr_depth) |
-| OMIT_DECLTYPE | Y | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) |
-| OMIT_DEPRECATED | Y | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) |
-| OMIT_PROGRESS_CALLBACK | Y | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) |
-| OMIT_SHARED_CACHE | Y | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) |
-| USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) |
-| OMIT_AUTOINIT | Y | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) |
-| STRICT_SUBTYPE_1 | Y | [SQLITE_STRICT_SUBTYPE=1](https://sqlite.org/compile.html#strict_subtype) |
-
-#### [Double-Quoted Strings](https://sqlite.org/quirks.html#dblquote)
-
-> [!IMPORTANT]
-> The `DQS_` traits are mutually exclusive and only one should be specified. 
-
-The SQLite default is `SQLITE_DQS=3` but the SQLite recommended value is `SQLITE_DQS=0`.
+The defaults reflect the SQLite [recommended compile-time options](https://sqlite.org/compile.html#recommended_compile_time_options).
 
 #### [Threading Mode](https://sqlite.org/threadsafe.html)
 
-> [!IMPORTANT]
-> The `THREADSAFE_` traits are mutually exclusive and only one should be specified.
+The `THREADSAFE_` traits select the [threading mode](https://sqlite.org/threadsafe.html). If both are enabled `SQLITE_THREADSAFE=1`.
+
+| Package Trait | Sets |
+| --- | --- |
+| *(neither)* | `SQLITE_THREADSAFE=0` (single-thread) |
+| THREADSAFE_MULTITHREAD | `SQLITE_THREADSAFE=2` (multi-thread) |
+| THREADSAFE_SERIALIZED | `SQLITE_THREADSAFE=1` (serialized) |
 
 The SQLite default is `SQLITE_THREADSAFE=1` but the SQLite recommended value is `SQLITE_THREADSAFE=0`.
 
+#### [Double-Quoted Strings](https://sqlite.org/quirks.html#dblquote)
+
+The `DQS_` traits allow double-quoted string literals in DML and DDL statements, respectively. Each sets one bit of [SQLITE_DQS](https://sqlite.org/compile.html#dqs).
+
+| Package Trait | Sets |
+| --- | --- |
+| *(neither)* | `SQLITE_DQS=0` |
+| DQS_DML | `SQLITE_DQS=1` |
+| DQS_DDL | `SQLITE_DQS=2` |
+| DQS_DML and DQS_DDL | `SQLITE_DQS=3` |
+
+The SQLite default is `SQLITE_DQS=3` but the SQLite recommended value is `SQLITE_DQS=0`.
+
+#### Other Settings
+
+These traits set an SQLite option. Without them SQLite's default applies. The two `DEFAULT_` options only set defaults, which can still be changed at runtime with `sqlite3_config(SQLITE_CONFIG_MEMSTATUS, …)` and `PRAGMA synchronous`.
+
+| Package Trait | Default | Sets |
+| --- | :---: | --- |
+| DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS=0](https://sqlite.org/compile.html#default_memstatus) |
+| DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS=1](https://sqlite.org/compile.html#default_wal_synchronous) |
+| USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) |
+
+#### Restrictions and Omitted Features
+
+By default CSQLite defines the following options, which restrict SQLite's behavior or omit features. Enabling a trait leaves its option undefined, so SQLite's default applies.
+
+| Package Trait | Without the trait, CSQLite defines |
+| --- | --- |
+| LIMIT_EXPR_DEPTH | [SQLITE_MAX_EXPR_DEPTH=0](https://sqlite.org/limits.html#max_expr_depth) |
+| LIKE_MATCHES_BLOBS | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
+| NON_STRICT_SUBTYPE | [SQLITE_STRICT_SUBTYPE=1](https://sqlite.org/compile.html#strict_subtype) |
+| DECLTYPE | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) |
+| DEPRECATED | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) |
+| PROGRESS_CALLBACK | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) |
+| SHARED_CACHE | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) |
+| AUTOINIT | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) |
+
+**Expression depth.** `SQLITE_MAX_EXPR_DEPTH=0` compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable `LIMIT_EXPR_DEPTH` if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
+
+**LIKE and GLOB on BLOBs.** With `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, `LIKE` and `GLOB` are always false when either operand is a BLOB. This lets the LIKE optimization scan an index once instead of twice. Enable `LIKE_MATCHES_BLOBS` if you need `LIKE` or `GLOB` to match BLOB values.
+
+**Result subtypes.** With `SQLITE_STRICT_SUBTYPE=1`, an application-defined SQL function that calls `sqlite3_result_subtype()` raises an error unless it was registered with `SQLITE_RESULT_SUBTYPE`. Enable `NON_STRICT_SUBTYPE` if you use functions that set subtypes without that flag.
+
+**Omitted features.** `ENABLE_COLUMN_METADATA` enables `DECLTYPE` since SQLite does not allow `SQLITE_OMIT_DECLTYPE` with `SQLITE_ENABLE_COLUMN_METADATA`. Without `AUTOINIT`, `sqlite3_initialize()` must be called before using SQLite.
+
 ### Features
 
-The following traits enable commonly-used SQLite features:
+The following traits enable commonly-used SQLite features by defining the corresponding SQLite option:
 
-| Package Trait | Default | SQLite Feature |
+| Package Trait | Default | SQLite Option |
 | --- | :---: | --- |
 | ENABLE_BYTECODE_VTAB | | [SQLITE_ENABLE_BYTECODE_VTAB](https://sqlite.org/bytecodevtab.html) |
 | ENABLE_CARRAY | Y | [SQLITE_ENABLE_CARRAY](https://sqlite.org/carray.html) |
@@ -81,7 +104,7 @@ The following traits enable commonly-used SQLite features:
 | ENABLE_STAT4 | Y | [SQLITE_ENABLE_STAT4](https://sqlite.org/fileformat2.html#stat4tab) |
 
 > [!NOTE]
-> The `ENABLE_SESSION` trait also sets the `ENABLE_PREUPDATE_HOOK` trait.
+> The `ENABLE_SESSION` trait also enables the `ENABLE_PREUPDATE_HOOK` trait.
 
 ## License
 
