@@ -23,7 +23,7 @@ The defaults reflect the SQLite [recommended compile-time options](https://sqlit
 
 #### [Threading Mode](https://sqlite.org/threadsafe.html)
 
-The `THREADSAFE_` traits select the [threading mode](https://sqlite.org/threadsafe.html). If both are enabled the most thread-safe mode wins.
+The `THREADSAFE_` traits select the [threading mode](https://sqlite.org/threadsafe.html). If both are enabled `SQLITE_THREADSAFE=1`.
 
 | Package Trait | Sets |
 | --- | --- |
