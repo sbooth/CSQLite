@@ -51,3 +51,15 @@
 #  define SQLITE_DQS 0
 # endif
 #endif
+
+/*
+ ** Expression tree depth: SQLITE_MAX_EXPR_DEPTH=0 compiles out depth
+ ** tracking, so sqlite3_limit(SQLITE_LIMIT_EXPR_DEPTH) has no effect and
+ ** cannot be restored at runtime. Enabling the trait leaves SQLite's
+ ** default limit in place; if any package in the graph needs it, it wins.
+ ** An explicit -DSQLITE_MAX_EXPR_DEPTH (e.g. via `swift build -Xcc`) takes precedence.
+ ** See https://sqlite.org/limits.html#max_expr_depth
+ */
+#if !defined(CSQLITE_TRAIT_LIMIT_EXPR_DEPTH) && !defined(SQLITE_MAX_EXPR_DEPTH)
+# define SQLITE_MAX_EXPR_DEPTH 0
+#endif

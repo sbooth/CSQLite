@@ -30,7 +30,7 @@ The following traits are used to specify the build configuration and the default
 | DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS=0](https://sqlite.org/compile.html#default_memstatus) |
 | DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS=1](https://sqlite.org/compile.html#default_wal_synchronous) |
 | LIKE_DOESNT_MATCH_BLOBS | Y | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
-| MAX_EXPR_DEPTH_0 | Y | [SQLITE_MAX_EXPR_DEPTH=0](https://sqlite.org/compile.html#max_expr_depth) |
+| LIMIT_EXPR_DEPTH | | [SQLITE_MAX_EXPR_DEPTH](https://sqlite.org/limits.html#max_expr_depth) |
 | OMIT_DECLTYPE | Y | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) |
 | OMIT_DEPRECATED | Y | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) |
 | OMIT_PROGRESS_CALLBACK | Y | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) |
@@ -50,6 +50,12 @@ The SQLite default is `SQLITE_DQS=3` but the SQLite recommended value is `SQLITE
 The `THREADSAFE_` traits select the [threading mode](https://sqlite.org/threadsafe.html). With neither trait enabled SQLite is built in single-thread mode (`SQLITE_THREADSAFE=0`).
 
 The SQLite default is `SQLITE_THREADSAFE=1` but the SQLite recommended value is `SQLITE_THREADSAFE=0`.
+
+#### [Expression Depth Limit](https://sqlite.org/limits.html#max_expr_depth)
+
+Without the `LIMIT_EXPR_DEPTH` trait SQLite is built with `SQLITE_MAX_EXPR_DEPTH=0`, which compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable the trait if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
+
+The SQLite default is `SQLITE_MAX_EXPR_DEPTH=1000` but the SQLite recommended value is `SQLITE_MAX_EXPR_DEPTH=0`.
 
 ### Features
 

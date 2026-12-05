@@ -35,7 +35,7 @@ let compileTimeOptions: [CSetting] = [
 	// https://sqlite.org/compile.html#like_doesnt_match_blobs
 	.define("SQLITE_LIKE_DOESNT_MATCH_BLOBS", .when(traits: ["LIKE_DOESNT_MATCH_BLOBS"])),
 	// https://sqlite.org/limits.html#max_expr_depth
-	.define("SQLITE_MAX_EXPR_DEPTH", to: "0", .when(traits: ["MAX_EXPR_DEPTH_0"])),
+	.define("CSQLITE_TRAIT_LIMIT_EXPR_DEPTH", .when(traits: ["LIMIT_EXPR_DEPTH"])),
 	// https://sqlite.org/compile.html#omit_decltype
 	.define("SQLITE_OMIT_DECLTYPE", .when(traits: ["OMIT_DECLTYPE"])),
 	// https://sqlite.org/compile.html#omit_deprecated
@@ -144,8 +144,8 @@ let package = Package(
 			description: "Don't allow BLOB operands to LIKE and GLOB operators"
 		),
 		.trait(
-			name: "MAX_EXPR_DEPTH_0",
-			description: "Disable all checking of the expression parse-tree depth"
+			name: "LIMIT_EXPR_DEPTH",
+			description: "Enable checking of the expression tree depth (default SQLITE_MAX_EXPR_DEPTH). Without this trait SQLITE_MAX_EXPR_DEPTH=0"
 		),
 		.trait(
 			name: "OMIT_DECLTYPE",
@@ -252,7 +252,6 @@ let package = Package(
 			"DEFAULT_MEMSTATUS_0",
 			"DEFAULT_WAL_SYNCHRONOUS_1",
 			"LIKE_DOESNT_MATCH_BLOBS",
-			"MAX_EXPR_DEPTH_0",
 			"OMIT_DECLTYPE",
 			"OMIT_DEPRECATED",
 			"OMIT_PROGRESS_CALLBACK",

@@ -27,6 +27,40 @@ import Testing
 	}
 #endif
 
+	/// Returns the result code of preparing `select 1+(1+(...))` nested `depth` levels deep
+	func prepareNestedExpression(_ db: OpaquePointer?, depth: Int) -> Int32 {
+		let sql = "select " + String(repeating: "1+(", count: depth) + "1" + String(repeating: ")", count: depth) + ";"
+		var stmt: OpaquePointer?
+		let rc = sqlite3_prepare_v2(db, sql, -1, &stmt, nil)
+		sqlite3_finalize(stmt)
+		return rc
+	}
+
+#if swift(>=6.1) && LIMIT_EXPR_DEPTH
+	@Test func exprDepthLimit() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		_ = sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, 10)
+		#expect(sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, -1) == 10)
+		#expect(prepareNestedExpression(db, depth: 5) == SQLITE_OK)
+		#expect(prepareNestedExpression(db, depth: 50) == SQLITE_ERROR)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#else
+	@Test func noExprDepthLimit() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		_ = sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, 10)
+		#expect(sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, -1) == 0)
+		#expect(prepareNestedExpression(db, depth: 50) == SQLITE_OK)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
 #if swift(<6.1) || ENABLE_CARRAY
 	@Test func carray() {
 		var db: OpaquePointer?
