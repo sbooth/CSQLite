@@ -104,7 +104,7 @@ The following traits enable commonly-used SQLite features by defining the corres
 | ENABLE_STAT4 | Y | [SQLITE_ENABLE_STAT4](https://sqlite.org/fileformat2.html#stat4tab) |
 
 > [!NOTE]
-> The `ENABLE_SESSION` trait also sets the `ENABLE_PREUPDATE_HOOK` trait.
+> The `ENABLE_SESSION` trait also enables the `ENABLE_PREUPDATE_HOOK` trait.
 
 ## License
 
