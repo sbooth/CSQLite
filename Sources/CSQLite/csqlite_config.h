@@ -95,3 +95,14 @@
 #if !defined(CSQLITE_TRAIT_LIKE_MATCHES_BLOBS) && !defined(SQLITE_LIKE_DOESNT_MATCH_BLOBS)
 # define SQLITE_LIKE_DOESNT_MATCH_BLOBS 1
 #endif
+
+/*
+ ** Result subtypes: SQLITE_STRICT_SUBTYPE=1 makes sqlite3_result_subtype()
+ ** an error in functions not registered with SQLITE_RESULT_SUBTYPE. It is
+ ** defined unless a package in the graph enables the trait to relax it.
+ ** An explicit -DSQLITE_STRICT_SUBTYPE (e.g. via `swift build -Xcc`) takes precedence.
+ ** See https://sqlite.org/compile.html#strict_subtype
+ */
+#if !defined(CSQLITE_TRAIT_NON_STRICT_SUBTYPE) && !defined(SQLITE_STRICT_SUBTYPE)
+# define SQLITE_STRICT_SUBTYPE 1
+#endif

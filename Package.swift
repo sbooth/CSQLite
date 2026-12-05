@@ -49,7 +49,7 @@ let compileTimeOptions: [CSetting] = [
 	// https://sqlite.org/compile.html#omit_autoinit
 	.define("CSQLITE_TRAIT_AUTOINIT", .when(traits: ["AUTOINIT"])),
 	// https://sqlite.org/compile.html#strict_subtype
-	.define("SQLITE_STRICT_SUBTYPE", to: "1", .when(traits: ["STRICT_SUBTYPE_1"])),
+	.define("CSQLITE_TRAIT_NON_STRICT_SUBTYPE", .when(traits: ["NON_STRICT_SUBTYPE"])),
 ]
 
 /// Platform configuration
@@ -172,8 +172,8 @@ let package = Package(
 			description: "Include automatic library initialization. Without this trait SQLITE_OMIT_AUTOINIT is defined"
 		),
 		.trait(
-			name: "STRICT_SUBTYPE_1",
-			description: "Cause application-defined SQL functions not registered with the SQLITE_RESULT_SUBTYPE property to raise an error when invoking sqlite3_result_subtype"
+			name: "NON_STRICT_SUBTYPE",
+			description: "Allow application-defined SQL functions not registered with the SQLITE_RESULT_SUBTYPE property to invoke sqlite3_result_subtype. Without this trait SQLITE_STRICT_SUBTYPE=1"
 		),
 		// Features
 		.trait(
@@ -254,7 +254,6 @@ let package = Package(
 		.default(enabledTraits: [
 			"DEFAULT_MEMSTATUS_0",
 			"DEFAULT_WAL_SYNCHRONOUS_1",
-			"STRICT_SUBTYPE_1",
 			"ENABLE_CARRAY",
 			"ENABLE_FTS5",
 			"ENABLE_MATH_FUNCTIONS",

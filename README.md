@@ -37,7 +37,7 @@ The following traits are used to specify the build configuration and the default
 | SHARED_CACHE | | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) omitted |
 | USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) |
 | AUTOINIT | | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) omitted |
-| STRICT_SUBTYPE_1 | Y | [SQLITE_STRICT_SUBTYPE=1](https://sqlite.org/compile.html#strict_subtype) |
+| NON_STRICT_SUBTYPE | | [SQLITE_STRICT_SUBTYPE](https://sqlite.org/compile.html#strict_subtype) not defined |
 
 #### [Double-Quoted Strings](https://sqlite.org/quirks.html#dblquote)
 
@@ -60,6 +60,10 @@ The SQLite default is `SQLITE_MAX_EXPR_DEPTH=1000` but the SQLite recommended va
 #### [LIKE and GLOB on BLOBs](https://sqlite.org/compile.html#like_doesnt_match_blobs)
 
 Without the `LIKE_MATCHES_BLOBS` trait SQLite is built with `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, so `LIKE` and `GLOB` are always false when either operand is a BLOB. This lets the LIKE optimization scan an index once instead of twice. Enable the trait if you need `LIKE` or `GLOB` to match BLOB values.
+
+#### [Result Subtypes](https://sqlite.org/compile.html#strict_subtype)
+
+Without the `NON_STRICT_SUBTYPE` trait SQLite is built with `SQLITE_STRICT_SUBTYPE=1`, so an application-defined SQL function that calls `sqlite3_result_subtype()` raises an error unless it was registered with `SQLITE_RESULT_SUBTYPE`. Enable the trait if you use functions that set subtypes without that flag.
 
 #### [Omitted Features](https://sqlite.org/compile.html#_options_to_omit_features)
 

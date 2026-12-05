@@ -110,6 +110,28 @@ import Testing
 		#expect(sqlite3_close(db) == SQLITE_OK)
 	}
 
+	@Test func resultSubtype() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		// Functions that call sqlite3_result_subtype(), registered with and without SQLITE_RESULT_SUBTYPE
+		let setSubtype: @convention(c) (OpaquePointer?, Int32, UnsafeMutablePointer<OpaquePointer?>?) -> Void = { context, _, _ in
+			sqlite3_result_int(context, 1)
+			sqlite3_result_subtype(context, 74)
+		}
+		#expect(sqlite3_create_function(db, "flagged", 0, SQLITE_UTF8 | SQLITE_RESULT_SUBTYPE, nil, setSubtype, nil, nil) == SQLITE_OK)
+		#expect(sqlite3_create_function(db, "unflagged", 0, SQLITE_UTF8, nil, setSubtype, nil, nil) == SQLITE_OK)
+
+		#expect(sqlite3_exec(db, "select flagged();", nil, nil, nil) == SQLITE_OK)
+#if swift(>=6.1) && NON_STRICT_SUBTYPE
+		#expect(sqlite3_exec(db, "select unflagged();", nil, nil, nil) == SQLITE_OK)
+#else
+		#expect(sqlite3_exec(db, "select unflagged();", nil, nil, nil) == SQLITE_ERROR)
+#endif
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+
 #if swift(<6.1) || ENABLE_CARRAY
 	@Test func carray() {
 		var db: OpaquePointer?
