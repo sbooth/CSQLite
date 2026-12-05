@@ -106,3 +106,26 @@
 #if !defined(CSQLITE_TRAIT_NON_STRICT_SUBTYPE) && !defined(SQLITE_STRICT_SUBTYPE)
 # define SQLITE_STRICT_SUBTYPE 1
 #endif
+
+/*
+ ** Defaults that can be changed at runtime: the trait sets SQLite's default,
+ ** which sqlite3_config(SQLITE_CONFIG_MEMSTATUS) or PRAGMA synchronous
+ ** can still override.
+ ** An explicit -D (e.g. via `swift build -Xcc`) takes precedence.
+ ** See https://sqlite.org/compile.html#default_memstatus
+ ** and https://sqlite.org/compile.html#default_wal_synchronous
+ */
+#if defined(CSQLITE_TRAIT_DEFAULT_MEMSTATUS_0) && !defined(SQLITE_DEFAULT_MEMSTATUS)
+# define SQLITE_DEFAULT_MEMSTATUS 0
+#endif
+#if defined(CSQLITE_TRAIT_DEFAULT_WAL_SYNCHRONOUS_1) && !defined(SQLITE_DEFAULT_WAL_SYNCHRONOUS)
+# define SQLITE_DEFAULT_WAL_SYNCHRONOUS 1
+#endif
+
+/*
+ ** Temporary stack allocation with alloca().
+ ** See https://sqlite.org/compile.html#use_alloca
+ */
+#if defined(CSQLITE_TRAIT_USE_ALLOCA) && !defined(SQLITE_USE_ALLOCA)
+# define SQLITE_USE_ALLOCA 1
+#endif

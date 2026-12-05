@@ -1,5 +1,4 @@
 // swift-tools-version:6.1
-// The swift-tools-version declares the minimum version of Swift required to build this package.
 
 /*
  ** 2022-02-25
@@ -29,9 +28,9 @@ let compileTimeOptions: [CSetting] = [
 	.define("CSQLITE_TRAIT_THREADSAFE_MULTITHREAD", .when(traits: ["THREADSAFE_MULTITHREAD"])),
 	.define("CSQLITE_TRAIT_THREADSAFE_SERIALIZED", .when(traits: ["THREADSAFE_SERIALIZED"])),
 	// https://sqlite.org/compile.html#default_memstatus
-	.define("SQLITE_DEFAULT_MEMSTATUS", to: "0", .when(traits: ["DEFAULT_MEMSTATUS_0"])),
+	.define("CSQLITE_TRAIT_DEFAULT_MEMSTATUS_0", .when(traits: ["DEFAULT_MEMSTATUS_0"])),
 	// https://sqlite.org/compile.html#default_wal_synchronous
-	.define("SQLITE_DEFAULT_WAL_SYNCHRONOUS", to: "1", .when(traits: ["DEFAULT_WAL_SYNCHRONOUS_1"])),
+	.define("CSQLITE_TRAIT_DEFAULT_WAL_SYNCHRONOUS_1", .when(traits: ["DEFAULT_WAL_SYNCHRONOUS_1"])),
 	// https://sqlite.org/compile.html#like_doesnt_match_blobs
 	.define("CSQLITE_TRAIT_LIKE_MATCHES_BLOBS", .when(traits: ["LIKE_MATCHES_BLOBS"])),
 	// https://sqlite.org/limits.html#max_expr_depth
@@ -45,7 +44,7 @@ let compileTimeOptions: [CSetting] = [
 	// https://sqlite.org/compile.html#omit_shared_cache
 	.define("CSQLITE_TRAIT_SHARED_CACHE", .when(traits: ["SHARED_CACHE"])),
 	// https://sqlite.org/compile.html#use_alloca
-	.define("SQLITE_USE_ALLOCA", .when(traits: ["USE_ALLOCA"])),
+	.define("CSQLITE_TRAIT_USE_ALLOCA", .when(traits: ["USE_ALLOCA"])),
 	// https://sqlite.org/compile.html#omit_autoinit
 	.define("CSQLITE_TRAIT_AUTOINIT", .when(traits: ["AUTOINIT"])),
 	// https://sqlite.org/compile.html#strict_subtype
@@ -66,6 +65,11 @@ let platformConfiguration: [CSetting] = [
 /// Features
 /// - seealso: [Options To Enable Features Normally Turned Off](https://sqlite.org/compile.html#_options_to_enable_features_normally_turned_off)
 let features: [CSetting] = [
+	// These are passed with -D rather than resolved in csqlite_config.h because
+	// sqlite3.h and the bundled extensions also test some of them (for example
+	// SQLITE_ENABLE_SESSION and SQLITE_ENABLE_MATH_FUNCTIONS), and the header is
+	// only included by sqlite3.c.
+
 	// https://sqlite.org/bytecodevtab.html
 	.define("SQLITE_ENABLE_BYTECODE_VTAB", .when(traits: ["ENABLE_BYTECODE_VTAB"])),
 	// https://sqlite.org/carray.html
