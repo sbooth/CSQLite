@@ -154,18 +154,9 @@ int csqlite_sqlite3_config_rowid_in_view(int *x)
 
 // MARK: - Database connection configuration
 
-static const char *csqlite_maindbname_key = "csqlite_maindbname";
-int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, const char *x)
+int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, char *x)
 {
-	char *s = sqlite3_mprintf("%s", x);
-	if(!s) return SQLITE_NOMEM;
-	if(sqlite3_get_clientdata(db, csqlite_maindbname_key)) {
-		sqlite3_db_config(db, SQLITE_DBCONFIG_MAINDBNAME, s);
-		return sqlite3_set_clientdata(db, csqlite_maindbname_key, s, sqlite3_free);
-	}
-	int rc = sqlite3_set_clientdata(db, csqlite_maindbname_key, s, sqlite3_free);
-	if(rc != SQLITE_OK) return rc;
-	return sqlite3_db_config(db, SQLITE_DBCONFIG_MAINDBNAME, s);
+	return sqlite3_db_config(db, SQLITE_DBCONFIG_MAINDBNAME, x);
 }
 
 int csqlite_sqlite3_db_config_lookaside(sqlite3 *db, void *x, int y, int z)

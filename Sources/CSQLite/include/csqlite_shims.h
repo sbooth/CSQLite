@@ -81,8 +81,10 @@ int csqlite_sqlite3_config_rowid_in_view(int *x);
 // MARK: - Database connection configuration
 // See https://sqlite.org/c3ref/db_config.html
 
-/// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_MAINDBNAME, x)` except that `x` is copied.
-int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, const char *x);
+/// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_MAINDBNAME, x)`
+/// - important: SQLite does not copy `x`. Every name passed must remain valid and unchanged
+///   until the connection is destroyed, even after a later call replaces it.
+int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, char *x);
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_LOOKASIDE, x, y, z)`
 int csqlite_sqlite3_db_config_lookaside(sqlite3 *db, void *x, int y, int z);
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_FKEY, x, y)`
