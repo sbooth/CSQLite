@@ -82,7 +82,7 @@ int csqlite_sqlite3_config_rowid_in_view(int *x);
 // See https://sqlite.org/c3ref/db_config.html
 
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_MAINDBNAME, x)`
-int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, char *x);
+int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, const char *x);
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_LOOKASIDE, x, y, z)`
 int csqlite_sqlite3_db_config_lookaside(sqlite3 *db, void *x, int y, int z);
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_FKEY, x, y)`

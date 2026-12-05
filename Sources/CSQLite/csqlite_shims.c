@@ -154,7 +154,7 @@ int csqlite_sqlite3_config_rowid_in_view(int *x)
 
 // MARK: - Database connection configuration
 
-int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, char *x)
+int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, const char *x)
 {
 	return sqlite3_db_config(db, SQLITE_DBCONFIG_MAINDBNAME, x);
 }
