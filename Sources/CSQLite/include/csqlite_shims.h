@@ -82,6 +82,8 @@ int csqlite_sqlite3_config_rowid_in_view(int *x);
 // See https://sqlite.org/c3ref/db_config.html
 
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_MAINDBNAME, x)`
+/// - important: SQLite does not copy `x`. Every name passed must remain valid and unchanged
+///   until the connection is destroyed, even after a later call replaces it.
 int csqlite_sqlite3_db_config_maindbname(sqlite3 *db, char *x);
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_LOOKASIDE, x, y, z)`
 int csqlite_sqlite3_db_config_lookaside(sqlite3 *db, void *x, int y, int z);
@@ -90,7 +92,7 @@ int csqlite_sqlite3_db_config_enable_fkey(sqlite3 *db, int x, int *y);
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_TRIGGER, x, y)`
 int csqlite_sqlite3_db_config_enable_trigger(sqlite3 *db, int x, int *y);
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_FTS3_TOKENIZER, x, y)`
-int csqlite_sqlite3_db_config_enable_ft3_tokenizer(sqlite3 *db, int x, int *y);
+int csqlite_sqlite3_db_config_enable_fts3_tokenizer(sqlite3 *db, int x, int *y);
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION, x, y)`
 int csqlite_sqlite3_db_config_enable_load_extension(sqlite3 *db, int x, int *y);
 /// Equivalent to `sqlite3_db_config(db, SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, x, y)`
@@ -140,7 +142,7 @@ int csqlite_sqlite3_vtab_config_innocuous(sqlite3 *db);
 /// Equivalent to `sqlite3_vtab_config(db, SQLITE_VTAB_DIRECTONLY)`
 int csqlite_sqlite3_vtab_config_directonly(sqlite3 *db);
 /// Equivalent to `sqlite3_vtab_config(db, SQLITE_VTAB_USES_ALL_SCHEMAS)`
-int csqlite_sqlite3_vtab_uses_all_schemas(sqlite3 *db);
+int csqlite_sqlite3_vtab_config_uses_all_schemas(sqlite3 *db);
 
 // MARK: - Database extensions
 // See https://sqlite.org/loadext.html

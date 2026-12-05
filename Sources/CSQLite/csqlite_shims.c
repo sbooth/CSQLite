@@ -74,7 +74,7 @@ int csqlite_sqlite3_config_getmutex(sqlite3_mutex_methods *x)
 
 int csqlite_sqlite3_config_lookaside(int x, int y)
 {
-	return sqlite3_config(SQLITE_CONFIG_LOOKASIDE, x);
+	return sqlite3_config(SQLITE_CONFIG_LOOKASIDE, x, y);
 }
 
 int csqlite_sqlite3_config_log(void(*x)(void *, int, const char *), void *y)
@@ -174,7 +174,7 @@ int csqlite_sqlite3_db_config_enable_trigger(sqlite3 *db, int x, int *y)
 	return sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_TRIGGER, x, y);
 }
 
-int csqlite_sqlite3_db_config_enable_ft3_tokenizer(sqlite3 *db, int x, int *y)
+int csqlite_sqlite3_db_config_enable_fts3_tokenizer(sqlite3 *db, int x, int *y)
 {
 	return sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_FTS3_TOKENIZER, x, y);
 }
@@ -271,7 +271,7 @@ int csqlite_sqlite3_db_config_enable_comments(sqlite3 *db, int x, int *y)
 
 int csqlite_sqlite3_db_config_fp_digits(sqlite3 *db, int x, int *y)
 {
-    return sqlite3_db_config(db, SQLITE_DBCONFIG_FP_DIGITS, x, y);
+	return sqlite3_db_config(db, SQLITE_DBCONFIG_FP_DIGITS, x, y);
 }
 
 // MARK: - Virtual table configuration
@@ -291,7 +291,7 @@ int csqlite_sqlite3_vtab_config_directonly(sqlite3 *db)
 	return sqlite3_vtab_config(db, SQLITE_VTAB_DIRECTONLY);
 }
 
-int csqlite_sqlite3_vtab_uses_all_schemas(sqlite3 *db)
+int csqlite_sqlite3_vtab_config_uses_all_schemas(sqlite3 *db)
 {
 	return sqlite3_vtab_config(db, SQLITE_VTAB_USES_ALL_SCHEMAS);
 }
