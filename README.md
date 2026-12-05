@@ -23,10 +23,8 @@ The following traits are used to specify the build configuration and the default
 
 | Package Trait | Default | SQLite Compile-Time Option |
 | --- | :---: | --- |
-| DQS_0 | Y | [SQLITE_DQS=0](https://sqlite.org/compile.html#dqs) |
-| DQS_1 | | [SQLITE_DQS=1](https://sqlite.org/compile.html#dqs) |
-| DQS_2 | | [SQLITE_DQS=2](https://sqlite.org/compile.html#dqs) |
-| DQS_3 | | [SQLITE_DQS=3](https://sqlite.org/compile.html#dqs) |
+| DQS_DML | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) bit 0x1 |
+| DQS_DDL | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) bit 0x2 |
 | THREADSAFE_MULTITHREAD | | [SQLITE_THREADSAFE=2](https://sqlite.org/compile.html#threadsafe) |
 | THREADSAFE_SERIALIZED | | [SQLITE_THREADSAFE=1](https://sqlite.org/compile.html#threadsafe) |
 | DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS=0](https://sqlite.org/compile.html#default_memstatus) |
@@ -43,8 +41,7 @@ The following traits are used to specify the build configuration and the default
 
 #### [Double-Quoted Strings](https://sqlite.org/quirks.html#dblquote)
 
-> [!IMPORTANT]
-> The `DQS_` traits are mutually exclusive and only one should be specified. 
+The `DQS_` traits allow double-quoted string literals in DML and DDL statements, respectively. With neither trait enabled double-quoted string literals are disallowed (`SQLITE_DQS=0`). The traits are additive; enabling both gives `SQLITE_DQS=3`.
 
 The SQLite default is `SQLITE_DQS=3` but the SQLite recommended value is `SQLITE_DQS=0`.
 

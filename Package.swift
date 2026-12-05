@@ -23,10 +23,8 @@ import PackageDescription
 let compileTimeOptions: [CSetting] = [
 	.define("SQLITE_CUSTOM_INCLUDE", to: "csqlite_config.h"),
 	// https://sqlite.org/compile.html#dqs
-	.define("SQLITE_DQS", to: "0", .when(traits: ["DQS_0"])),
-	.define("SQLITE_DQS", to: "1", .when(traits: ["DQS_1"])),
-	.define("SQLITE_DQS", to: "2", .when(traits: ["DQS_2"])),
-	.define("SQLITE_DQS", to: "3", .when(traits: ["DQS_3"])),
+	.define("CSQLITE_TRAIT_DQS_DML", .when(traits: ["DQS_DML"])),
+	.define("CSQLITE_TRAIT_DQS_DDL", .when(traits: ["DQS_DDL"])),
 	// https://sqlite.org/compile.html#threadsafe
 	.define("CSQLITE_TRAIT_THREADSAFE_MULTITHREAD", .when(traits: ["THREADSAFE_MULTITHREAD"])),
 	.define("CSQLITE_TRAIT_THREADSAFE_SERIALIZED", .when(traits: ["THREADSAFE_SERIALIZED"])),
@@ -118,20 +116,12 @@ let package = Package(
 	traits: [
 		// Compile-time options
 		.trait(
-			name: "DQS_0",
-			description: "Disallow double-quoted string literals in DDL and DML"
+			name: "DQS_DML",
+			description: "Allow double-quoted string literals in DML statements by default (SQLITE_DBCONFIG_DQS_DML)"
 		),
 		.trait(
-			name: "DQS_1",
-			description: "Disallow double-quoted strings in DDL, allow in DML"
-		),
-		.trait(
-			name: "DQS_2",
-			description: "Allow double-quoted strings in DDL, disallow in DML"
-		),
-		.trait(
-			name: "DQS_3",
-			description: "Allow double-quoted strings in DDL and DML"
+			name: "DQS_DDL",
+			description: "Allow double-quoted string literals in DDL statements by default (SQLITE_DBCONFIG_DQS_DDL)"
 		),
 		.trait(
 			name: "THREADSAFE_MULTITHREAD",
@@ -259,7 +249,6 @@ let package = Package(
 		),
 		// Default traits
 		.default(enabledTraits: [
-			"DQS_0",
 			"DEFAULT_MEMSTATUS_0",
 			"DEFAULT_WAL_SYNCHRONOUS_1",
 			"LIKE_DOESNT_MATCH_BLOBS",
