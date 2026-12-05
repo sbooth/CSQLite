@@ -21,15 +21,15 @@ import PackageDescription
 /// Compile-time options
 /// - seealso: [Recommended Compile-time Options](https://sqlite.org/compile.html#recommended_compile_time_options)
 let compileTimeOptions: [CSetting] = [
+	.define("SQLITE_CUSTOM_INCLUDE", to: "csqlite_config.h"),
 	// https://sqlite.org/compile.html#dqs
 	.define("SQLITE_DQS", to: "0", .when(traits: ["DQS_0"])),
 	.define("SQLITE_DQS", to: "1", .when(traits: ["DQS_1"])),
 	.define("SQLITE_DQS", to: "2", .when(traits: ["DQS_2"])),
 	.define("SQLITE_DQS", to: "3", .when(traits: ["DQS_3"])),
 	// https://sqlite.org/compile.html#threadsafe
-	.define("SQLITE_THREADSAFE", to: "0", .when(traits: ["THREADSAFE_0"])),
-	.define("SQLITE_THREADSAFE", to: "1", .when(traits: ["THREADSAFE_1"])),
-	.define("SQLITE_THREADSAFE", to: "2", .when(traits: ["THREADSAFE_2"])),
+	.define("CSQLITE_TRAIT_THREADSAFE_MULTITHREAD", .when(traits: ["THREADSAFE_MULTITHREAD"])),
+	.define("CSQLITE_TRAIT_THREADSAFE_SERIALIZED", .when(traits: ["THREADSAFE_SERIALIZED"])),
 	// https://sqlite.org/compile.html#default_memstatus
 	.define("SQLITE_DEFAULT_MEMSTATUS", to: "0", .when(traits: ["DEFAULT_MEMSTATUS_0"])),
 	// https://sqlite.org/compile.html#default_wal_synchronous
@@ -134,16 +134,12 @@ let package = Package(
 			description: "Allow double-quoted strings in DDL and DML"
 		),
 		.trait(
-			name: "THREADSAFE_0",
-			description: "Omit all mutex and thread-safety logic"
+			name: "THREADSAFE_MULTITHREAD",
+			description: "The library may be safely used from multiple threads but individual database connections can only be used by a single thread at a time (SQLITE_THREADSAFE=2)"
 		),
 		.trait(
-			name: "THREADSAFE_1",
-			description: "The library may be safely used from multiple threads (serialized mode)"
-		),
-		.trait(
-			name: "THREADSAFE_2",
-			description: "The library may be safely used from multiple threads but individual database connections can only be used by a single thread at a time (multi-thread mode)"
+			name: "THREADSAFE_SERIALIZED",
+			description: "The library may be safely used from multiple threads (SQLITE_THREADSAFE=1)"
 		),
 		.trait(
 			name: "DEFAULT_MEMSTATUS_0",
@@ -264,7 +260,6 @@ let package = Package(
 		// Default traits
 		.default(enabledTraits: [
 			"DQS_0",
-			"THREADSAFE_0",
 			"DEFAULT_MEMSTATUS_0",
 			"DEFAULT_WAL_SYNCHRONOUS_1",
 			"LIKE_DOESNT_MATCH_BLOBS",

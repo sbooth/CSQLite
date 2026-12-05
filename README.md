@@ -27,9 +27,8 @@ The following traits are used to specify the build configuration and the default
 | DQS_1 | | [SQLITE_DQS=1](https://sqlite.org/compile.html#dqs) |
 | DQS_2 | | [SQLITE_DQS=2](https://sqlite.org/compile.html#dqs) |
 | DQS_3 | | [SQLITE_DQS=3](https://sqlite.org/compile.html#dqs) |
-| THREADSAFE_0 | Y | [SQLITE_THREADSAFE=0](https://sqlite.org/compile.html#threadsafe) |
-| THREADSAFE_1 | | [SQLITE_THREADSAFE=1](https://sqlite.org/compile.html#threadsafe) |
-| THREADSAFE_2 | | [SQLITE_THREADSAFE=2](https://sqlite.org/compile.html#threadsafe) |
+| THREADSAFE_MULTITHREAD | | [SQLITE_THREADSAFE=2](https://sqlite.org/compile.html#threadsafe) |
+| THREADSAFE_SERIALIZED | | [SQLITE_THREADSAFE=1](https://sqlite.org/compile.html#threadsafe) |
 | DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS=0](https://sqlite.org/compile.html#default_memstatus) |
 | DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS=1](https://sqlite.org/compile.html#default_wal_synchronous) |
 | LIKE_DOESNT_MATCH_BLOBS | Y | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
@@ -51,8 +50,7 @@ The SQLite default is `SQLITE_DQS=3` but the SQLite recommended value is `SQLITE
 
 #### [Threading Mode](https://sqlite.org/threadsafe.html)
 
-> [!IMPORTANT]
-> The `THREADSAFE_` traits are mutually exclusive and only one should be specified.
+The `THREADSAFE_` traits select the [threading mode](https://sqlite.org/threadsafe.html). With neither trait enabled SQLite is built in single-thread mode (`SQLITE_THREADSAFE=0`).
 
 The SQLite default is `SQLITE_THREADSAFE=1` but the SQLite recommended value is `SQLITE_THREADSAFE=0`.
 

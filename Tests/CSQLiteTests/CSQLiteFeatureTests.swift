@@ -16,7 +16,7 @@
 import Testing
 @testable import CSQLite
 
-#if swift(<6.1) || THREADSAFE_0
+#if swift(<6.1) || !(THREADSAFE_MULTITHREAD || THREADSAFE_SERIALIZED)
 @MainActor
 #endif
 @Suite struct CSQLiteFeatureTests {
