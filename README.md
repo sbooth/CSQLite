@@ -21,23 +21,23 @@ For Swift 6.1 and later the build configuration and features may be customized u
 
 The following traits are used to specify the build configuration and the defaults reflect the SQLite [recommended compile-time options](https://sqlite.org/compile.html#recommended_compile_time_options):
 
-| Package Trait | Default | SQLite Option | Without Trait | With Trait |
-| --- | :---: | --- | --- | --- |
-| DQS_DML | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) | bit 0x1 clear | bit 0x1 set |
-| DQS_DDL | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) | bit 0x2 clear | bit 0x2 set |
-| THREADSAFE_MULTITHREAD | | [SQLITE_THREADSAFE](https://sqlite.org/compile.html#threadsafe) | `0` | `2` |
-| THREADSAFE_SERIALIZED | | [SQLITE_THREADSAFE](https://sqlite.org/compile.html#threadsafe) | `0` (`2` with THREADSAFE_MULTITHREAD) | `1` |
-| DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS](https://sqlite.org/compile.html#default_memstatus) | not defined (SQLite default `1`) | `0` |
-| DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS](https://sqlite.org/compile.html#default_wal_synchronous) | not defined (SQLite default: same as `SQLITE_DEFAULT_SYNCHRONOUS`) | `1` |
-| LIKE_MATCHES_BLOBS | | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) | defined | not defined |
-| LIMIT_EXPR_DEPTH | | [SQLITE_MAX_EXPR_DEPTH](https://sqlite.org/limits.html#max_expr_depth) | `0` | not defined (SQLite default `1000`) |
-| DECLTYPE | | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) | defined | not defined |
-| DEPRECATED | | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) | defined | not defined |
-| PROGRESS_CALLBACK | | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) | defined | not defined |
-| SHARED_CACHE | | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) | defined | not defined |
-| USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) | not defined | defined |
-| AUTOINIT | | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) | defined | not defined |
-| NON_STRICT_SUBTYPE | | [SQLITE_STRICT_SUBTYPE](https://sqlite.org/compile.html#strict_subtype) | `1` | not defined |
+| Package Trait | Default | SQLite Option | Setting |
+| --- | :---: | --- | --- |
+| DQS_DML | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) | With: bit 0x1 set<br>Without: bit 0x1 clear |
+| DQS_DDL | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) | With: bit 0x2 set<br>Without: bit 0x2 clear |
+| THREADSAFE_MULTITHREAD | | [SQLITE_THREADSAFE](https://sqlite.org/compile.html#threadsafe) | With: `2`<br>Without: `0` |
+| THREADSAFE_SERIALIZED | | [SQLITE_THREADSAFE](https://sqlite.org/compile.html#threadsafe) | With: `1`<br>Without: `0` (`2` with THREADSAFE_MULTITHREAD) |
+| DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS](https://sqlite.org/compile.html#default_memstatus) | With: `0`<br>Without: not defined |
+| DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS](https://sqlite.org/compile.html#default_wal_synchronous) | With: `1`<br>Without: not defined |
+| LIKE_MATCHES_BLOBS | | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) | With: not defined<br>Without: defined |
+| LIMIT_EXPR_DEPTH | | [SQLITE_MAX_EXPR_DEPTH](https://sqlite.org/limits.html#max_expr_depth) | With: not defined (default `1000`)<br>Without: `0` |
+| DECLTYPE | | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) | With: not defined<br>Without: defined |
+| DEPRECATED | | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) | With: not defined<br>Without: defined |
+| PROGRESS_CALLBACK | | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) | With: not defined<br>Without: defined |
+| SHARED_CACHE | | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) | With: not defined<br>Without: defined |
+| USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) | With: defined<br>Without: not defined |
+| AUTOINIT | | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) | With: not defined<br>Without: defined |
+| NON_STRICT_SUBTYPE | | [SQLITE_STRICT_SUBTYPE](https://sqlite.org/compile.html#strict_subtype) | With: not defined<br>Without: `1` |
 
 #### [Double-Quoted Strings](https://sqlite.org/quirks.html#dblquote)
 
