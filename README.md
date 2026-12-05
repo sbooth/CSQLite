@@ -21,23 +21,23 @@ For Swift 6.1 and later the build configuration and features may be customized u
 
 The following traits are used to specify the build configuration and the defaults reflect the SQLite [recommended compile-time options](https://sqlite.org/compile.html#recommended_compile_time_options):
 
-| Package Trait | Default | SQLite Compile-Time Option |
-| --- | :---: | --- |
-| DQS_DML | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) bit 0x1 |
-| DQS_DDL | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) bit 0x2 |
-| THREADSAFE_MULTITHREAD | | [SQLITE_THREADSAFE=2](https://sqlite.org/compile.html#threadsafe) |
-| THREADSAFE_SERIALIZED | | [SQLITE_THREADSAFE=1](https://sqlite.org/compile.html#threadsafe) |
-| DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS=0](https://sqlite.org/compile.html#default_memstatus) |
-| DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS=1](https://sqlite.org/compile.html#default_wal_synchronous) |
-| LIKE_MATCHES_BLOBS | | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) not defined |
-| LIMIT_EXPR_DEPTH | | [SQLITE_MAX_EXPR_DEPTH](https://sqlite.org/limits.html#max_expr_depth) |
-| DECLTYPE | | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) omitted |
-| DEPRECATED | | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) omitted |
-| PROGRESS_CALLBACK | | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) omitted |
-| SHARED_CACHE | | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) omitted |
-| USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) |
-| AUTOINIT | | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) omitted |
-| NON_STRICT_SUBTYPE | | [SQLITE_STRICT_SUBTYPE](https://sqlite.org/compile.html#strict_subtype) not defined |
+| Package Trait | Default | SQLite Option | Without Trait | With Trait |
+| --- | :---: | --- | --- | --- |
+| DQS_DML | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) | bit 0x1 clear | bit 0x1 set |
+| DQS_DDL | | [SQLITE_DQS](https://sqlite.org/compile.html#dqs) | bit 0x2 clear | bit 0x2 set |
+| THREADSAFE_MULTITHREAD | | [SQLITE_THREADSAFE](https://sqlite.org/compile.html#threadsafe) | `0` | `2` |
+| THREADSAFE_SERIALIZED | | [SQLITE_THREADSAFE](https://sqlite.org/compile.html#threadsafe) | `0` (`2` with THREADSAFE_MULTITHREAD) | `1` |
+| DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS](https://sqlite.org/compile.html#default_memstatus) | not defined (SQLite default `1`) | `0` |
+| DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS](https://sqlite.org/compile.html#default_wal_synchronous) | not defined (SQLite default: same as `SQLITE_DEFAULT_SYNCHRONOUS`) | `1` |
+| LIKE_MATCHES_BLOBS | | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) | defined | not defined |
+| LIMIT_EXPR_DEPTH | | [SQLITE_MAX_EXPR_DEPTH](https://sqlite.org/limits.html#max_expr_depth) | `0` | not defined (SQLite default `1000`) |
+| DECLTYPE | | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) | defined | not defined |
+| DEPRECATED | | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) | defined | not defined |
+| PROGRESS_CALLBACK | | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) | defined | not defined |
+| SHARED_CACHE | | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) | defined | not defined |
+| USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) | not defined | defined |
+| AUTOINIT | | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) | defined | not defined |
+| NON_STRICT_SUBTYPE | | [SQLITE_STRICT_SUBTYPE](https://sqlite.org/compile.html#strict_subtype) | `1` | not defined |
 
 #### [Double-Quoted Strings](https://sqlite.org/quirks.html#dblquote)
 
@@ -73,9 +73,9 @@ Without `AUTOINIT`, `sqlite3_initialize()` must be called before using SQLite.
 
 ### Features
 
-The following traits enable commonly-used SQLite features:
+The following traits enable commonly-used SQLite features by defining the corresponding SQLite option:
 
-| Package Trait | Default | SQLite Feature |
+| Package Trait | Default | SQLite Option |
 | --- | :---: | --- |
 | ENABLE_BYTECODE_VTAB | | [SQLITE_ENABLE_BYTECODE_VTAB](https://sqlite.org/bytecodevtab.html) |
 | ENABLE_CARRAY | Y | [SQLITE_ENABLE_CARRAY](https://sqlite.org/carray.html) |
