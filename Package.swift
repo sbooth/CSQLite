@@ -33,7 +33,7 @@ let compileTimeOptions: [CSetting] = [
 	// https://sqlite.org/compile.html#default_wal_synchronous
 	.define("SQLITE_DEFAULT_WAL_SYNCHRONOUS", to: "1", .when(traits: ["DEFAULT_WAL_SYNCHRONOUS_1"])),
 	// https://sqlite.org/compile.html#like_doesnt_match_blobs
-	.define("SQLITE_LIKE_DOESNT_MATCH_BLOBS", .when(traits: ["LIKE_DOESNT_MATCH_BLOBS"])),
+	.define("CSQLITE_TRAIT_LIKE_MATCHES_BLOBS", .when(traits: ["LIKE_MATCHES_BLOBS"])),
 	// https://sqlite.org/limits.html#max_expr_depth
 	.define("CSQLITE_TRAIT_LIMIT_EXPR_DEPTH", .when(traits: ["LIMIT_EXPR_DEPTH"])),
 	// https://sqlite.org/compile.html#omit_decltype
@@ -140,8 +140,8 @@ let package = Package(
 			description: "Use synchronous=NORMAL in WAL mode by default"
 		),
 		.trait(
-			name: "LIKE_DOESNT_MATCH_BLOBS",
-			description: "Don't allow BLOB operands to LIKE and GLOB operators"
+			name: "LIKE_MATCHES_BLOBS",
+			description: "Allow BLOB operands to LIKE and GLOB operators. Without this trait SQLITE_LIKE_DOESNT_MATCH_BLOBS is defined"
 		),
 		.trait(
 			name: "LIMIT_EXPR_DEPTH",
@@ -254,7 +254,6 @@ let package = Package(
 		.default(enabledTraits: [
 			"DEFAULT_MEMSTATUS_0",
 			"DEFAULT_WAL_SYNCHRONOUS_1",
-			"LIKE_DOESNT_MATCH_BLOBS",
 			"STRICT_SUBTYPE_1",
 			"ENABLE_CARRAY",
 			"ENABLE_FTS5",

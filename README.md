@@ -29,7 +29,7 @@ The following traits are used to specify the build configuration and the default
 | THREADSAFE_SERIALIZED | | [SQLITE_THREADSAFE=1](https://sqlite.org/compile.html#threadsafe) |
 | DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS=0](https://sqlite.org/compile.html#default_memstatus) |
 | DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS=1](https://sqlite.org/compile.html#default_wal_synchronous) |
-| LIKE_DOESNT_MATCH_BLOBS | Y | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
+| LIKE_MATCHES_BLOBS | | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) not defined |
 | LIMIT_EXPR_DEPTH | | [SQLITE_MAX_EXPR_DEPTH](https://sqlite.org/limits.html#max_expr_depth) |
 | DECLTYPE | | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) omitted |
 | DEPRECATED | | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) omitted |
@@ -56,6 +56,10 @@ The SQLite default is `SQLITE_THREADSAFE=1` but the SQLite recommended value is 
 Without the `LIMIT_EXPR_DEPTH` trait SQLite is built with `SQLITE_MAX_EXPR_DEPTH=0`, which compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable the trait if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
 
 The SQLite default is `SQLITE_MAX_EXPR_DEPTH=1000` but the SQLite recommended value is `SQLITE_MAX_EXPR_DEPTH=0`.
+
+#### [LIKE and GLOB on BLOBs](https://sqlite.org/compile.html#like_doesnt_match_blobs)
+
+Without the `LIKE_MATCHES_BLOBS` trait SQLite is built with `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, so `LIKE` and `GLOB` are always false when either operand is a BLOB. This lets the LIKE optimization scan an index once instead of twice. Enable the trait if you need `LIKE` or `GLOB` to match BLOB values.
 
 #### [Omitted Features](https://sqlite.org/compile.html#_options_to_omit_features)
 

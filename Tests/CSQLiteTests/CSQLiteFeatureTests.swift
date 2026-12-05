@@ -90,6 +90,26 @@ import Testing
 	}
 #endif
 
+	@Test func likeBlobs() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		// x'616263' is the BLOB 'abc'
+		var stmt: OpaquePointer?
+		#expect(sqlite3_prepare_v2(db, "select x'616263' like 'abc', x'616263' glob 'abc';", -1, &stmt, nil) == SQLITE_OK)
+		#expect(sqlite3_step(stmt) == SQLITE_ROW)
+#if swift(>=6.1) && LIKE_MATCHES_BLOBS
+		let expected: Int32 = 1
+#else
+		let expected: Int32 = 0
+#endif
+		#expect(sqlite3_column_int(stmt, 0) == expected)
+		#expect(sqlite3_column_int(stmt, 1) == expected)
+
+		#expect(sqlite3_finalize(stmt) == SQLITE_OK)
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+
 #if swift(<6.1) || ENABLE_CARRAY
 	@Test func carray() {
 		var db: OpaquePointer?

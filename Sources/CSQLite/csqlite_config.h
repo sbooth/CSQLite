@@ -85,3 +85,13 @@
 #if !defined(CSQLITE_TRAIT_AUTOINIT) && !defined(SQLITE_OMIT_AUTOINIT)
 # define SQLITE_OMIT_AUTOINIT 1
 #endif
+
+/*
+ ** LIKE and GLOB on BLOBs: SQLITE_LIKE_DOESNT_MATCH_BLOBS is defined unless
+ ** a package in the graph enables the trait to allow BLOB operands.
+ ** An explicit -DSQLITE_LIKE_DOESNT_MATCH_BLOBS (e.g. via `swift build -Xcc`) is left as is.
+ ** See https://sqlite.org/compile.html#like_doesnt_match_blobs
+ */
+#if !defined(CSQLITE_TRAIT_LIKE_MATCHES_BLOBS) && !defined(SQLITE_LIKE_DOESNT_MATCH_BLOBS)
+# define SQLITE_LIKE_DOESNT_MATCH_BLOBS 1
+#endif
