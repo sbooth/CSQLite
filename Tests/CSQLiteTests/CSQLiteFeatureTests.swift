@@ -194,6 +194,68 @@ import Testing
 	}
 #endif
 
+#if swift(>=6.1) && ENABLE_NORMALIZE
+	@Test func normalizedSQL() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		#expect(sqlite3_exec(db, "create table t1(a);", nil, nil, nil) == SQLITE_OK)
+
+		var stmt: OpaquePointer?
+		#expect(sqlite3_prepare_v2(db, "select a from t1 where a = 42;", -1, &stmt, nil) == SQLITE_OK)
+		#expect(String(cString: sqlite3_normalized_sql(stmt)) == "SELECT a FROM t1 WHERE a=?;")
+
+		#expect(sqlite3_finalize(stmt) == SQLITE_OK)
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
+#if swift(>=6.1) && ENABLE_PREUPDATE_HOOK
+	@Test func preupdateHook() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		#expect(sqlite3_exec(db, "create table t1(a,b);", nil, nil, nil) == SQLITE_OK)
+
+		var inserts: Int32 = 0
+		withUnsafeMutablePointer(to: &inserts) { inserts in
+			_ = sqlite3_preupdate_hook(db, { context, db, op, _, _, _, _ in
+				if op == SQLITE_INSERT && sqlite3_preupdate_count(db) == 2 {
+					context?.assumingMemoryBound(to: Int32.self).pointee += 1
+				}
+			}, inserts)
+			#expect(sqlite3_exec(db, "insert into t1(a,b) values (1,2),(3,4);", nil, nil, nil) == SQLITE_OK)
+			_ = sqlite3_preupdate_hook(db, nil, nil)
+		}
+		#expect(inserts == 2)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
+#if swift(>=6.1) && ENABLE_SESSION
+	@Test func session() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		#expect(sqlite3_exec(db, "create table t1(a primary key, b);", nil, nil, nil) == SQLITE_OK)
+
+		var session: OpaquePointer?
+		#expect(sqlite3session_create(db, "main", &session) == SQLITE_OK)
+		#expect(sqlite3session_attach(session, "t1") == SQLITE_OK)
+		#expect(sqlite3_exec(db, "insert into t1(a,b) values (1,2);", nil, nil, nil) == SQLITE_OK)
+
+		var size: Int32 = 0
+		var changeset: UnsafeMutableRawPointer?
+		#expect(sqlite3session_changeset(session, &size, &changeset) == SQLITE_OK)
+		#expect(size > 0)
+		sqlite3_free(changeset)
+		sqlite3session_delete(session)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
 #if swift(<6.1) || ENABLE_PERCENTILE
 	@Test func percentile() {
 		var db: OpaquePointer?
