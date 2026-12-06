@@ -1,5 +1,6 @@
 module CSQLite {
 	module csqlite {
+		header "csqlite.h"
 		header "sqlite3.h"
 		header "csqlite_shims.h"
 	}
