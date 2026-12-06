@@ -64,20 +64,20 @@ By default CSQLite defines the following options, which restrict SQLite's behavi
 | --- | --- |
 | LIMIT_EXPR_DEPTH | [SQLITE_MAX_EXPR_DEPTH=0](https://sqlite.org/limits.html#max_expr_depth) |
 | LIKE_MATCHES_BLOBS | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
-| NON_STRICT_SUBTYPE | [SQLITE_STRICT_SUBTYPE=1](https://sqlite.org/compile.html#strict_subtype) |
-| DECLTYPE | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) |
-| DEPRECATED | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) |
-| PROGRESS_CALLBACK | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) |
-| SHARED_CACHE | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) |
-| AUTOINIT | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) |
+| ALLOW_NON_STRICT_SUBTYPE | [SQLITE_STRICT_SUBTYPE=1](https://sqlite.org/compile.html#strict_subtype) |
+| INCLUDE_DECLTYPE | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) |
+| INCLUDE_DEPRECATED | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) |
+| INCLUDE_PROGRESS_CALLBACK | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) |
+| INCLUDE_SHARED_CACHE | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) |
+| INCLUDE_AUTOINIT | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) |
 
 **Expression depth.** `SQLITE_MAX_EXPR_DEPTH=0` compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable `LIMIT_EXPR_DEPTH` if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
 
 **LIKE and GLOB on BLOBs.** With `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, `LIKE` and `GLOB` are always false when either operand is a BLOB. This lets the LIKE optimization scan an index once instead of twice. Enable `LIKE_MATCHES_BLOBS` if you need `LIKE` or `GLOB` to match BLOB values.
 
-**Result subtypes.** With `SQLITE_STRICT_SUBTYPE=1`, an application-defined SQL function that calls `sqlite3_result_subtype()` raises an error unless it was registered with `SQLITE_RESULT_SUBTYPE`. Enable `NON_STRICT_SUBTYPE` if you use functions that set subtypes without that flag.
+**Result subtypes.** With `SQLITE_STRICT_SUBTYPE=1`, an application-defined SQL function that calls `sqlite3_result_subtype()` raises an error unless it was registered with `SQLITE_RESULT_SUBTYPE`. Enable `ALLOW_NON_STRICT_SUBTYPE` if you use functions that set subtypes without that flag.
 
-**Omitted features.** `ENABLE_COLUMN_METADATA` enables `DECLTYPE` since SQLite does not allow `SQLITE_OMIT_DECLTYPE` with `SQLITE_ENABLE_COLUMN_METADATA`. Without `AUTOINIT`, `sqlite3_initialize()` must be called before using SQLite.
+**Omitted features.** `ENABLE_COLUMN_METADATA` enables `INCLUDE_DECLTYPE` since SQLite does not allow `SQLITE_OMIT_DECLTYPE` with `SQLITE_ENABLE_COLUMN_METADATA`. Without `INCLUDE_AUTOINIT`, `sqlite3_initialize()` must be called before using SQLite.
 
 ### Features
 

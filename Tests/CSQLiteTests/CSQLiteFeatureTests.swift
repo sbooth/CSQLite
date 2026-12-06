@@ -20,7 +20,7 @@ import Testing
 @MainActor
 #endif
 @Suite struct CSQLiteFeatureTests {
-#if swift(<6.1) || !AUTOINIT
+#if swift(<6.1) || !INCLUDE_AUTOINIT
 	init() throws {
 		// It's necessary to call sqlite3_initialize() since SQLITE_OMIT_AUTOINIT is defined
 		try #require(sqlite3_initialize() == SQLITE_OK)
@@ -61,7 +61,7 @@ import Testing
 	}
 #endif
 
-#if swift(>=6.1) && DECLTYPE
+#if swift(>=6.1) && INCLUDE_DECLTYPE
 	@Test func declType() {
 		var db: OpaquePointer?
 		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
@@ -77,7 +77,7 @@ import Testing
 	}
 #endif
 
-#if swift(>=6.1) && PROGRESS_CALLBACK
+#if swift(>=6.1) && INCLUDE_PROGRESS_CALLBACK
 	@Test func progressCallback() {
 		var db: OpaquePointer?
 		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
@@ -123,7 +123,7 @@ import Testing
 		#expect(sqlite3_create_function(db, "unflagged", 0, SQLITE_UTF8, nil, setSubtype, nil, nil) == SQLITE_OK)
 
 		#expect(sqlite3_exec(db, "select flagged();", nil, nil, nil) == SQLITE_OK)
-#if swift(>=6.1) && NON_STRICT_SUBTYPE
+#if swift(>=6.1) && ALLOW_NON_STRICT_SUBTYPE
 		#expect(sqlite3_exec(db, "select unflagged();", nil, nil, nil) == SQLITE_OK)
 #else
 		#expect(sqlite3_exec(db, "select unflagged();", nil, nil, nil) == SQLITE_ERROR)
