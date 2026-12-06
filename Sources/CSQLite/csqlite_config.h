@@ -41,11 +41,11 @@
  ** See https://sqlite.org/quirks.html#dblquote
  */
 #if !defined(SQLITE_DQS)
-# if defined(CSQLITE_TRAIT_DQS_DML) && defined(CSQLITE_TRAIT_DQS_DDL)
+# if defined(CSQLITE_TRAIT_ALLOW_DQS_IN_DML) && defined(CSQLITE_TRAIT_ALLOW_DQS_IN_DDL)
 #  define SQLITE_DQS 3
-# elif defined(CSQLITE_TRAIT_DQS_DDL)
+# elif defined(CSQLITE_TRAIT_ALLOW_DQS_IN_DDL)
 #  define SQLITE_DQS 2
-# elif defined(CSQLITE_TRAIT_DQS_DML)
+# elif defined(CSQLITE_TRAIT_ALLOW_DQS_IN_DML)
 #  define SQLITE_DQS 1
 # else
 #  define SQLITE_DQS 0

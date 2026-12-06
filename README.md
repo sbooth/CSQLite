@@ -35,14 +35,14 @@ The SQLite default is `SQLITE_THREADSAFE=1` but the SQLite recommended value is 
 
 #### [Double-Quoted Strings](https://sqlite.org/quirks.html#dblquote)
 
-The `DQS_` traits allow double-quoted string literals in DML and DDL statements, respectively. Each sets one bit of [SQLITE_DQS](https://sqlite.org/compile.html#dqs).
+The `ALLOW_DQS_` traits allow double-quoted string literals in DML and DDL statements, respectively. Each sets one bit of [SQLITE_DQS](https://sqlite.org/compile.html#dqs).
 
 | Package Trait | Sets |
 | --- | --- |
 | *(neither)* | `SQLITE_DQS=0` |
-| DQS_DML | `SQLITE_DQS=1` |
-| DQS_DDL | `SQLITE_DQS=2` |
-| DQS_DML and DQS_DDL | `SQLITE_DQS=3` |
+| ALLOW_DQS_IN_DML | `SQLITE_DQS=1` |
+| ALLOW_DQS_IN_DDL | `SQLITE_DQS=2` |
+| ALLOW_DQS_IN_DML and ALLOW_DQS_IN_DDL | `SQLITE_DQS=3` |
 
 The SQLite default is `SQLITE_DQS=3` but the SQLite recommended value is `SQLITE_DQS=0`.
 
