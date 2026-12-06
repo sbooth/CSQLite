@@ -22,8 +22,8 @@ import PackageDescription
 let compileTimeOptions: [CSetting] = [
 	.define("SQLITE_CUSTOM_INCLUDE", to: "csqlite_config.h"),
 	// https://sqlite.org/compile.html#dqs
-	.define("CSQLITE_TRAIT_DQS_DML", .when(traits: ["DQS_DML"])),
-	.define("CSQLITE_TRAIT_DQS_DDL", .when(traits: ["DQS_DDL"])),
+	.define("CSQLITE_TRAIT_ALLOW_DQS_IN_DML", .when(traits: ["ALLOW_DQS_IN_DML"])),
+	.define("CSQLITE_TRAIT_ALLOW_DQS_IN_DDL", .when(traits: ["ALLOW_DQS_IN_DDL"])),
 	// https://sqlite.org/compile.html#threadsafe
 	.define("CSQLITE_TRAIT_THREADSAFE_MULTITHREAD", .when(traits: ["THREADSAFE_MULTITHREAD"])),
 	.define("CSQLITE_TRAIT_THREADSAFE_SERIALIZED", .when(traits: ["THREADSAFE_SERIALIZED"])),
@@ -36,19 +36,19 @@ let compileTimeOptions: [CSetting] = [
 	// https://sqlite.org/limits.html#max_expr_depth
 	.define("CSQLITE_TRAIT_LIMIT_EXPR_DEPTH", .when(traits: ["LIMIT_EXPR_DEPTH"])),
 	// https://sqlite.org/compile.html#omit_decltype
-	.define("CSQLITE_TRAIT_DECLTYPE", .when(traits: ["DECLTYPE"])),
+	.define("CSQLITE_TRAIT_INCLUDE_DECLTYPE", .when(traits: ["INCLUDE_DECLTYPE"])),
 	// https://sqlite.org/compile.html#omit_deprecated
-	.define("CSQLITE_TRAIT_DEPRECATED", .when(traits: ["DEPRECATED"])),
+	.define("CSQLITE_TRAIT_INCLUDE_DEPRECATED", .when(traits: ["INCLUDE_DEPRECATED"])),
 	// https://sqlite.org/compile.html#omit_progress_callback
-	.define("CSQLITE_TRAIT_PROGRESS_CALLBACK", .when(traits: ["PROGRESS_CALLBACK"])),
+	.define("CSQLITE_TRAIT_INCLUDE_PROGRESS_CALLBACK", .when(traits: ["INCLUDE_PROGRESS_CALLBACK"])),
 	// https://sqlite.org/compile.html#omit_shared_cache
-	.define("CSQLITE_TRAIT_SHARED_CACHE", .when(traits: ["SHARED_CACHE"])),
+	.define("CSQLITE_TRAIT_INCLUDE_SHARED_CACHE", .when(traits: ["INCLUDE_SHARED_CACHE"])),
 	// https://sqlite.org/compile.html#use_alloca
 	.define("CSQLITE_TRAIT_USE_ALLOCA", .when(traits: ["USE_ALLOCA"])),
 	// https://sqlite.org/compile.html#omit_autoinit
-	.define("CSQLITE_TRAIT_AUTOINIT", .when(traits: ["AUTOINIT"])),
+	.define("CSQLITE_TRAIT_INCLUDE_AUTOINIT", .when(traits: ["INCLUDE_AUTOINIT"])),
 	// https://sqlite.org/compile.html#strict_subtype
-	.define("CSQLITE_TRAIT_NON_STRICT_SUBTYPE", .when(traits: ["NON_STRICT_SUBTYPE"])),
+	.define("CSQLITE_TRAIT_ALLOW_NON_STRICT_SUBTYPE", .when(traits: ["ALLOW_NON_STRICT_SUBTYPE"])),
 ]
 
 /// Platform configuration
@@ -120,11 +120,11 @@ let package = Package(
 	traits: [
 		// Compile-time options
 		.trait(
-			name: "DQS_DML",
+			name: "ALLOW_DQS_IN_DML",
 			description: "Allow double-quoted string literals in DML statements by default (SQLITE_DBCONFIG_DQS_DML)"
 		),
 		.trait(
-			name: "DQS_DDL",
+			name: "ALLOW_DQS_IN_DDL",
 			description: "Allow double-quoted string literals in DDL statements by default (SQLITE_DBCONFIG_DQS_DDL)"
 		),
 		.trait(
@@ -152,19 +152,19 @@ let package = Package(
 			description: "Enable checking of the expression tree depth (default SQLITE_MAX_EXPR_DEPTH). Without this trait SQLITE_MAX_EXPR_DEPTH=0"
 		),
 		.trait(
-			name: "DECLTYPE",
+			name: "INCLUDE_DECLTYPE",
 			description: "Include the ability to return the declared type of columns (sqlite3_column_decltype). Without this trait SQLITE_OMIT_DECLTYPE is defined"
 		),
 		.trait(
-			name: "DEPRECATED",
+			name: "INCLUDE_DEPRECATED",
 			description: "Include deprecated interfaces and features. Without this trait SQLITE_OMIT_DEPRECATED is defined"
 		),
 		.trait(
-			name: "PROGRESS_CALLBACK",
+			name: "INCLUDE_PROGRESS_CALLBACK",
 			description: "Include the progress callback (sqlite3_progress_handler). Without this trait SQLITE_OMIT_PROGRESS_CALLBACK is defined"
 		),
 		.trait(
-			name: "SHARED_CACHE",
+			name: "INCLUDE_SHARED_CACHE",
 			description: "Include shared cache support. Without this trait SQLITE_OMIT_SHARED_CACHE is defined"
 		),
 		.trait(
@@ -172,11 +172,11 @@ let package = Package(
 			description: "Use alloca to dynamically allocate temporary stack space"
 		),
 		.trait(
-			name: "AUTOINIT",
+			name: "INCLUDE_AUTOINIT",
 			description: "Include automatic library initialization. Without this trait SQLITE_OMIT_AUTOINIT is defined"
 		),
 		.trait(
-			name: "NON_STRICT_SUBTYPE",
+			name: "ALLOW_NON_STRICT_SUBTYPE",
 			description: "Allow application-defined SQL functions not registered with the SQLITE_RESULT_SUBTYPE property to invoke sqlite3_result_subtype. Without this trait SQLITE_STRICT_SUBTYPE=1"
 		),
 		// Features
@@ -192,7 +192,7 @@ let package = Package(
 			name: "ENABLE_COLUMN_METADATA",
 			description: "Enables column and table metadata functions",
 			enabledTraits: [
-				"DECLTYPE",
+				"INCLUDE_DECLTYPE",
 			]
 		),
 		.trait(

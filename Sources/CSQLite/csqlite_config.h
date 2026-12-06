@@ -41,11 +41,11 @@
  ** See https://sqlite.org/quirks.html#dblquote
  */
 #if !defined(SQLITE_DQS)
-# if defined(CSQLITE_TRAIT_DQS_DML) && defined(CSQLITE_TRAIT_DQS_DDL)
+# if defined(CSQLITE_TRAIT_ALLOW_DQS_IN_DML) && defined(CSQLITE_TRAIT_ALLOW_DQS_IN_DDL)
 #  define SQLITE_DQS 3
-# elif defined(CSQLITE_TRAIT_DQS_DDL)
+# elif defined(CSQLITE_TRAIT_ALLOW_DQS_IN_DDL)
 #  define SQLITE_DQS 2
-# elif defined(CSQLITE_TRAIT_DQS_DML)
+# elif defined(CSQLITE_TRAIT_ALLOW_DQS_IN_DML)
 #  define SQLITE_DQS 1
 # else
 #  define SQLITE_DQS 0
@@ -70,19 +70,19 @@
  ** An explicit -DSQLITE_OMIT_ (e.g. via `swift build -Xcc`) is left as is.
  ** See https://sqlite.org/compile.html#_options_to_omit_features
  */
-#if !defined(CSQLITE_TRAIT_DECLTYPE) && !defined(SQLITE_OMIT_DECLTYPE)
+#if !defined(CSQLITE_TRAIT_INCLUDE_DECLTYPE) && !defined(SQLITE_OMIT_DECLTYPE)
 # define SQLITE_OMIT_DECLTYPE 1
 #endif
-#if !defined(CSQLITE_TRAIT_DEPRECATED) && !defined(SQLITE_OMIT_DEPRECATED)
+#if !defined(CSQLITE_TRAIT_INCLUDE_DEPRECATED) && !defined(SQLITE_OMIT_DEPRECATED)
 # define SQLITE_OMIT_DEPRECATED 1
 #endif
-#if !defined(CSQLITE_TRAIT_PROGRESS_CALLBACK) && !defined(SQLITE_OMIT_PROGRESS_CALLBACK)
+#if !defined(CSQLITE_TRAIT_INCLUDE_PROGRESS_CALLBACK) && !defined(SQLITE_OMIT_PROGRESS_CALLBACK)
 # define SQLITE_OMIT_PROGRESS_CALLBACK 1
 #endif
-#if !defined(CSQLITE_TRAIT_SHARED_CACHE) && !defined(SQLITE_OMIT_SHARED_CACHE)
+#if !defined(CSQLITE_TRAIT_INCLUDE_SHARED_CACHE) && !defined(SQLITE_OMIT_SHARED_CACHE)
 # define SQLITE_OMIT_SHARED_CACHE 1
 #endif
-#if !defined(CSQLITE_TRAIT_AUTOINIT) && !defined(SQLITE_OMIT_AUTOINIT)
+#if !defined(CSQLITE_TRAIT_INCLUDE_AUTOINIT) && !defined(SQLITE_OMIT_AUTOINIT)
 # define SQLITE_OMIT_AUTOINIT 1
 #endif
 
@@ -103,7 +103,7 @@
  ** An explicit -DSQLITE_STRICT_SUBTYPE (e.g. via `swift build -Xcc`) takes precedence.
  ** See https://sqlite.org/compile.html#strict_subtype
  */
-#if !defined(CSQLITE_TRAIT_NON_STRICT_SUBTYPE) && !defined(SQLITE_STRICT_SUBTYPE)
+#if !defined(CSQLITE_TRAIT_ALLOW_NON_STRICT_SUBTYPE) && !defined(SQLITE_STRICT_SUBTYPE)
 # define SQLITE_STRICT_SUBTYPE 1
 #endif
 
