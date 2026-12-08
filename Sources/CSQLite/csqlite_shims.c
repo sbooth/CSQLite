@@ -271,7 +271,7 @@ int csqlite_sqlite3_db_config_enable_comments(sqlite3 *db, int x, int *y)
 
 int csqlite_sqlite3_db_config_fp_digits(sqlite3 *db, int x, int *y)
 {
-    return sqlite3_db_config(db, SQLITE_DBCONFIG_FP_DIGITS, x, y);
+	return sqlite3_db_config(db, SQLITE_DBCONFIG_FP_DIGITS, x, y);
 }
 
 int csqlite_sqlite3_db_config_vdbe_trace(sqlite3 *db, int x, int *y)
