@@ -101,6 +101,8 @@ let features: [CSetting] = [
 	.define("SQLITE_ENABLE_SESSION", .when(traits: ["ENABLE_SESSION"])),
 	// https://sqlite.org/c3ref/snapshot.html
 	.define("SQLITE_ENABLE_SNAPSHOT", .when(traits: ["ENABLE_SNAPSHOT"])),
+	// https://sqlite.org/c3ref/stmt_scanstatus.html
+	.define("SQLITE_ENABLE_STMT_SCANSTATUS", .when(traits: ["ENABLE_STMT_SCANSTATUS"])),
 	// https://sqlite.org/stmt.html
 	.define("SQLITE_ENABLE_STMTVTAB", .when(traits: ["ENABLE_STMTVTAB"])),
 	// https://sqlite.org/fileformat2.html#stat4tab
@@ -245,6 +247,10 @@ let package = Package(
 		.trait(
 			name: "ENABLE_SNAPSHOT",
 			description: "Enables support for database snapshots"
+		),
+		.trait(
+			name: "ENABLE_STMT_SCANSTATUS",
+			description: "Enables the sqlite3_stmt_scanstatus() interfaces for query performance statistics. Not recommended for production builds because of the run-time cost"
 		),
 		.trait(
 			name: "ENABLE_STMTVTAB",

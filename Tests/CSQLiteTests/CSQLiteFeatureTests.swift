@@ -290,6 +290,45 @@ import Testing
 	}
 #endif
 
+#if swift(>=6.1) && ENABLE_STMT_SCANSTATUS
+	@Test func stmtScanStatus() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		#expect(sqlite3_exec(db, "create table t1(a); insert into t1(a) values (1),(2),(3);", nil, nil, nil) == SQLITE_OK)
+
+		var stmt: OpaquePointer?
+		#expect(sqlite3_prepare_v2(db, "select a from t1;", -1, &stmt, nil) == SQLITE_OK)
+		while sqlite3_step(stmt) == SQLITE_ROW {}
+
+		// One full scan of t1 visiting each row
+		var loops: sqlite3_int64 = 0
+		var visits: sqlite3_int64 = 0
+		#expect(sqlite3_stmt_scanstatus_v2(stmt, 0, SQLITE_SCANSTAT_NLOOP, 0, &loops) == 0)
+		#expect(sqlite3_stmt_scanstatus_v2(stmt, 0, SQLITE_SCANSTAT_NVISIT, 0, &visits) == 0)
+		#expect(loops == 1)
+		#expect(visits == 3)
+
+		// There is no second loop
+		#expect(sqlite3_stmt_scanstatus_v2(stmt, 1, SQLITE_SCANSTAT_NLOOP, 0, &loops) == 1)
+
+		sqlite3_stmt_scanstatus_reset(stmt)
+		#expect(sqlite3_stmt_scanstatus_v2(stmt, 0, SQLITE_SCANSTAT_NVISIT, 0, &visits) == 0)
+		#expect(visits == 0)
+
+		#expect(sqlite3_finalize(stmt) == SQLITE_OK)
+
+		// Statistics are not collected when disabled for the connection
+		#expect(csqlite_sqlite3_db_config_stmt_scanstatus(db, 0, nil) == SQLITE_OK)
+		#expect(sqlite3_prepare_v2(db, "select a from t1;", -1, &stmt, nil) == SQLITE_OK)
+		while sqlite3_step(stmt) == SQLITE_ROW {}
+		#expect(sqlite3_stmt_scanstatus_v2(stmt, 0, SQLITE_SCANSTAT_NLOOP, 0, &loops) == 1)
+		#expect(sqlite3_finalize(stmt) == SQLITE_OK)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+#endif
+
 #if swift(<6.1) || ENABLE_STMTVTAB
 	@Test func stmtVtab() {
 		var db: OpaquePointer?

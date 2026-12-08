@@ -100,11 +100,14 @@ The following traits enable commonly-used SQLite features by defining the corres
 | ENABLE_RTREE | Y | [SQLITE_ENABLE_RTREE](https://sqlite.org/rtree.html) |
 | ENABLE_SESSION | | [SQLITE_ENABLE_SESSION](https://sqlite.org/sessionintro.html) |
 | ENABLE_SNAPSHOT | Y | [SQLITE_ENABLE_SNAPSHOT](https://sqlite.org/c3ref/snapshot.html) |
+| ENABLE_STMT_SCANSTATUS | | [SQLITE_ENABLE_STMT_SCANSTATUS](https://sqlite.org/c3ref/stmt_scanstatus.html) |
 | ENABLE_STMTVTAB | Y | [SQLITE_ENABLE_STMTVTAB](https://sqlite.org/stmt.html) |
 | ENABLE_STAT4 | Y | [SQLITE_ENABLE_STAT4](https://sqlite.org/fileformat2.html#stat4tab) |
 
 > [!NOTE]
 > The `ENABLE_SESSION` trait also enables the `ENABLE_PREUPDATE_HOOK` trait.
+
+`ENABLE_STMT_SCANSTATUS` adds a run-time cost to every statement, even when the statistics are not used, so SQLite recommends it only for diagnostic and debugging builds.
 
 ## License
 
