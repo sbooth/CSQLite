@@ -8,15 +8,15 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        traits: ["", "--enable-all-traits"]
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Set Xcode version
-        uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: latest-stable
       - name: Checkout
         uses: actions/checkout@v7
       - name: Build
-        run: swift build -v
+        run: swift build -v ${{ matrix.traits }}
       - name: Run tests
-        run: swift test -v
+        run: swift test -v ${{ matrix.traits }}
