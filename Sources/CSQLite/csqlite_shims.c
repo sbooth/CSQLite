@@ -303,57 +303,84 @@ int csqlite_sqlite3_vtab_config_uses_all_schemas(sqlite3 *db)
 
 // MARK: - Database extensions
 
-void sqlite3_decimal_init(void);
+// Entry points of the statically linked extensions
+int sqlite3_decimal_init(sqlite3 *, char **, const sqlite3_api_routines *);
+int sqlite3_ieee_init(sqlite3 *, char **, const sqlite3_api_routines *);
+int sqlite3_series_init(sqlite3 *, char **, const sqlite3_api_routines *);
+int sqlite3_shathree_init(sqlite3 *, char **, const sqlite3_api_routines *);
+int sqlite3_uuid_init(sqlite3 *, char **, const sqlite3_api_routines *);
+
 int csqlite_sqlite3_auto_extension_decimal()
 {
-	return sqlite3_auto_extension(sqlite3_decimal_init);
+	return sqlite3_auto_extension((void (*)(void))sqlite3_decimal_init);
 }
 
 int csqlite_sqlite3_cancel_auto_extension_decimal()
 {
-	return sqlite3_cancel_auto_extension(sqlite3_decimal_init);
+	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_decimal_init);
 }
 
-void sqlite3_ieee_init(void);
+int csqlite_sqlite3_extension_decimal_init(sqlite3 *db)
+{
+	return sqlite3_decimal_init(db, 0, 0);
+}
+
 int csqlite_sqlite3_auto_extension_ieee754()
 {
-	return sqlite3_auto_extension(sqlite3_ieee_init);
+	return sqlite3_auto_extension((void (*)(void))sqlite3_ieee_init);
 }
 
 int csqlite_sqlite3_cancel_auto_extension_ieee754()
 {
-	return sqlite3_cancel_auto_extension(sqlite3_ieee_init);
+	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_ieee_init);
 }
 
-void sqlite3_series_init(void);
+int csqlite_sqlite3_extension_ieee754_init(sqlite3 *db)
+{
+	return sqlite3_ieee_init(db, 0, 0);
+}
+
 int csqlite_sqlite3_auto_extension_series()
 {
-	return sqlite3_auto_extension(sqlite3_series_init);
+	return sqlite3_auto_extension((void (*)(void))sqlite3_series_init);
 }
 
 int csqlite_sqlite3_cancel_auto_extension_series()
 {
-	return sqlite3_cancel_auto_extension(sqlite3_series_init);
+	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_series_init);
 }
 
-void sqlite3_shathree_init(void);
+int csqlite_sqlite3_extension_series_init(sqlite3 *db)
+{
+	return sqlite3_series_init(db, 0, 0);
+}
+
 int csqlite_sqlite3_auto_extension_sha3()
 {
-	return sqlite3_auto_extension(sqlite3_shathree_init);
+	return sqlite3_auto_extension((void (*)(void))sqlite3_shathree_init);
 }
 
 int csqlite_sqlite3_cancel_auto_extension_sha3()
 {
-	return sqlite3_cancel_auto_extension(sqlite3_shathree_init);
+	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_shathree_init);
 }
 
-void sqlite3_uuid_init(void);
+int csqlite_sqlite3_extension_sha3_init(sqlite3 *db)
+{
+	return sqlite3_shathree_init(db, 0, 0);
+}
+
 int csqlite_sqlite3_auto_extension_uuid()
 {
-	return sqlite3_auto_extension(sqlite3_uuid_init);
+	return sqlite3_auto_extension((void (*)(void))sqlite3_uuid_init);
 }
 
 int csqlite_sqlite3_cancel_auto_extension_uuid()
 {
-	return sqlite3_cancel_auto_extension(sqlite3_uuid_init);
+	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_uuid_init);
+}
+
+int csqlite_sqlite3_extension_uuid_init(sqlite3 *db)
+{
+	return sqlite3_uuid_init(db, 0, 0);
 }
