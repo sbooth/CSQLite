@@ -320,7 +320,7 @@ int csqlite_sqlite3_cancel_auto_extension_decimal()
 	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_decimal_init);
 }
 
-int csqlite_sqlite3_decimal_init(sqlite3 *db)
+int csqlite_sqlite3_extension_decimal_init(sqlite3 *db)
 {
 	return sqlite3_decimal_init(db, 0, 0);
 }
@@ -335,7 +335,7 @@ int csqlite_sqlite3_cancel_auto_extension_ieee754()
 	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_ieee_init);
 }
 
-int csqlite_sqlite3_ieee754_init(sqlite3 *db)
+int csqlite_sqlite3_extension_ieee754_init(sqlite3 *db)
 {
 	return sqlite3_ieee_init(db, 0, 0);
 }
@@ -350,7 +350,7 @@ int csqlite_sqlite3_cancel_auto_extension_series()
 	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_series_init);
 }
 
-int csqlite_sqlite3_series_init(sqlite3 *db)
+int csqlite_sqlite3_extension_series_init(sqlite3 *db)
 {
 	return sqlite3_series_init(db, 0, 0);
 }
@@ -365,7 +365,7 @@ int csqlite_sqlite3_cancel_auto_extension_sha3()
 	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_shathree_init);
 }
 
-int csqlite_sqlite3_sha3_init(sqlite3 *db)
+int csqlite_sqlite3_extension_sha3_init(sqlite3 *db)
 {
 	return sqlite3_shathree_init(db, 0, 0);
 }
@@ -380,7 +380,7 @@ int csqlite_sqlite3_cancel_auto_extension_uuid()
 	return sqlite3_cancel_auto_extension((void (*)(void))sqlite3_uuid_init);
 }
 
-int csqlite_sqlite3_uuid_init(sqlite3 *db)
+int csqlite_sqlite3_extension_uuid_init(sqlite3 *db)
 {
 	return sqlite3_uuid_init(db, 0, 0);
 }

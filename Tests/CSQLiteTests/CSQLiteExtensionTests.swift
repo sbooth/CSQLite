@@ -134,11 +134,11 @@ import Foundation
 		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
 
 		// Register each extension with this connection only
-		#expect(csqlite_sqlite3_decimal_init(db) == SQLITE_OK)
-		#expect(csqlite_sqlite3_ieee754_init(db) == SQLITE_OK)
-		#expect(csqlite_sqlite3_series_init(db) == SQLITE_OK)
-		#expect(csqlite_sqlite3_sha3_init(db) == SQLITE_OK)
-		#expect(csqlite_sqlite3_uuid_init(db) == SQLITE_OK)
+		#expect(csqlite_sqlite3_extension_decimal_init(db) == SQLITE_OK)
+		#expect(csqlite_sqlite3_extension_ieee754_init(db) == SQLITE_OK)
+		#expect(csqlite_sqlite3_extension_series_init(db) == SQLITE_OK)
+		#expect(csqlite_sqlite3_extension_sha3_init(db) == SQLITE_OK)
+		#expect(csqlite_sqlite3_extension_uuid_init(db) == SQLITE_OK)
 
 		#expect(text(db, "select decimal_add('1.67','2.33');") == "4.00")
 		#expect(text(db, "select ieee754(45.25);") == "ieee754(181,-2)")
@@ -147,7 +147,7 @@ import Foundation
 		#expect(text(db, "select uuid();").flatMap(UUID.init(uuidString:)) != nil)
 
 		// Registering again replaces the functions and succeeds
-		#expect(csqlite_sqlite3_decimal_init(db) == SQLITE_OK)
+		#expect(csqlite_sqlite3_extension_decimal_init(db) == SQLITE_OK)
 
 		#expect(sqlite3_close(db) == SQLITE_OK)
 	}
