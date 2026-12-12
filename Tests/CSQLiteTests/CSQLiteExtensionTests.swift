@@ -135,9 +135,9 @@ import Foundation
 
 		// Register each extension with this connection only
 		#expect(csqlite_sqlite3_decimal_init(db) == SQLITE_OK)
-		#expect(csqlite_sqlite3_ieee_init754(db) == SQLITE_OK)
+		#expect(csqlite_sqlite3_ieee754_init(db) == SQLITE_OK)
 		#expect(csqlite_sqlite3_series_init(db) == SQLITE_OK)
-		#expect(csqlite_sqlite3_sha_init3(db) == SQLITE_OK)
+		#expect(csqlite_sqlite3_sha3_init(db) == SQLITE_OK)
 		#expect(csqlite_sqlite3_uuid_init(db) == SQLITE_OK)
 
 		#expect(text(db, "select decimal_add('1.67','2.33');") == "4.00")

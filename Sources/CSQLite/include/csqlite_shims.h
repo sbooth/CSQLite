@@ -154,7 +154,7 @@ int csqlite_sqlite3_vtab_config_uses_all_schemas(sqlite3 *db);
 
 // Each extension can be registered for every new database connection with
 // `csqlite_sqlite3_auto_extension_*()`, or for a single existing connection
-// with `csqlite_sqlite3_extension_init_*()`. On failure the latter returns an
+// with `csqlite_sqlite3_*_init()`. On failure the latter returns an
 // error code and `sqlite3_errmsg(db)` describes the error.
 
 /// Equivalent to `sqlite3_auto_extension(sqlite3_decimal_init)`
@@ -169,7 +169,7 @@ int csqlite_sqlite3_auto_extension_ieee754(void);
 /// Equivalent to `sqlite3_cancel_auto_extension(sqlite3_ieee_init)`
 int csqlite_sqlite3_cancel_auto_extension_ieee754(void);
 /// Equivalent to `sqlite3_ieee_init(db, 0, 0)`
-int csqlite_sqlite3_ieee_init754(sqlite3 *db);
+int csqlite_sqlite3_ieee754_init(sqlite3 *db);
 
 /// Equivalent to `sqlite3_auto_extension(sqlite3_series_init)`
 int csqlite_sqlite3_auto_extension_series(void);
@@ -183,7 +183,7 @@ int csqlite_sqlite3_auto_extension_sha3(void);
 /// Equivalent to `sqlite3_cancel_auto_extension(sqlite3_shathree_init)`
 int csqlite_sqlite3_cancel_auto_extension_sha3(void);
 /// Equivalent to `sqlite3_shathree_init(db, 0, 0)`
-int csqlite_sqlite3_sha_init3(sqlite3 *db);
+int csqlite_sqlite3_sha3_init(sqlite3 *db);
 
 /// Equivalent to `sqlite3_auto_extension(sqlite3_uuid_init)`
 int csqlite_sqlite3_auto_extension_uuid(void);
