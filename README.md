@@ -52,9 +52,9 @@ These traits set an SQLite option. Without them SQLite's default applies. The `D
 
 | Package Trait | Default | Sets |
 | --- | :---: | --- |
+| DEFAULT_FOREIGN_KEYS_1 | | [SQLITE_DEFAULT_FOREIGN_KEYS=1](https://sqlite.org/compile.html#default_foreign_keys) |
 | DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS=0](https://sqlite.org/compile.html#default_memstatus) |
 | DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS=1](https://sqlite.org/compile.html#default_wal_synchronous) |
-| DEFAULT_FOREIGN_KEYS_1 | | [SQLITE_DEFAULT_FOREIGN_KEYS=1](https://sqlite.org/compile.html#default_foreign_keys) |
 | USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) |
 
 #### Restrictions and Omitted Features
@@ -63,22 +63,22 @@ By default CSQLite defines the following options, which restrict SQLite's behavi
 
 | Package Trait | Without the trait, CSQLite defines |
 | --- | --- |
-| LIMIT_EXPR_DEPTH | [SQLITE_MAX_EXPR_DEPTH=0](https://sqlite.org/limits.html#max_expr_depth) |
-| LIKE_MATCHES_BLOBS | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
 | ALLOW_NON_STRICT_SUBTYPE | [SQLITE_STRICT_SUBTYPE=1](https://sqlite.org/compile.html#strict_subtype) |
+| INCLUDE_AUTOINIT | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) |
 | INCLUDE_DECLTYPE | [SQLITE_OMIT_DECLTYPE](https://sqlite.org/compile.html#omit_decltype) |
 | INCLUDE_DEPRECATED | [SQLITE_OMIT_DEPRECATED](https://sqlite.org/compile.html#omit_deprecated) |
 | INCLUDE_PROGRESS_CALLBACK | [SQLITE_OMIT_PROGRESS_CALLBACK](https://sqlite.org/compile.html#omit_progress_callback) |
 | INCLUDE_SHARED_CACHE | [SQLITE_OMIT_SHARED_CACHE](https://sqlite.org/compile.html#omit_shared_cache) |
-| INCLUDE_AUTOINIT | [SQLITE_OMIT_AUTOINIT](https://sqlite.org/compile.html#omit_autoinit) |
-
-**Expression depth.** `SQLITE_MAX_EXPR_DEPTH=0` compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable `LIMIT_EXPR_DEPTH` if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
-
-**LIKE and GLOB on BLOBs.** With `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, `LIKE` and `GLOB` are always false when either operand is a BLOB. This lets the LIKE optimization scan an index once instead of twice. Enable `LIKE_MATCHES_BLOBS` if you need `LIKE` or `GLOB` to match BLOB values.
+| LIKE_MATCHES_BLOBS | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
+| LIMIT_EXPR_DEPTH | [SQLITE_MAX_EXPR_DEPTH=0](https://sqlite.org/limits.html#max_expr_depth) |
 
 **Result subtypes.** With `SQLITE_STRICT_SUBTYPE=1`, an application-defined SQL function that calls `sqlite3_result_subtype()` raises an error unless it was registered with `SQLITE_RESULT_SUBTYPE`. Enable `ALLOW_NON_STRICT_SUBTYPE` if you use functions that set subtypes without that flag.
 
 **Omitted features.** `ENABLE_COLUMN_METADATA` enables `INCLUDE_DECLTYPE` since SQLite does not allow `SQLITE_OMIT_DECLTYPE` with `SQLITE_ENABLE_COLUMN_METADATA`. Without `INCLUDE_AUTOINIT`, `sqlite3_initialize()` must be called before using SQLite.
+
+**LIKE and GLOB on BLOBs.** With `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, `LIKE` and `GLOB` are always false when either operand is a BLOB. This lets the LIKE optimization scan an index once instead of twice. Enable `LIKE_MATCHES_BLOBS` if you need `LIKE` or `GLOB` to match BLOB values.
+
+**Expression depth.** `SQLITE_MAX_EXPR_DEPTH=0` compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable `LIMIT_EXPR_DEPTH` if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
 
 ### Features
 
@@ -102,9 +102,9 @@ The following traits enable commonly-used SQLite features by defining the corres
 | ENABLE_RTREE | Y | [SQLITE_ENABLE_RTREE](https://sqlite.org/rtree.html) |
 | ENABLE_SESSION | | [SQLITE_ENABLE_SESSION](https://sqlite.org/sessionintro.html) |
 | ENABLE_SNAPSHOT | Y | [SQLITE_ENABLE_SNAPSHOT](https://sqlite.org/c3ref/snapshot.html) |
+| ENABLE_STAT4 | Y | [SQLITE_ENABLE_STAT4](https://sqlite.org/fileformat2.html#stat4tab) |
 | ENABLE_STMT_SCANSTATUS | | [SQLITE_ENABLE_STMT_SCANSTATUS](https://sqlite.org/c3ref/stmt_scanstatus.html) |
 | ENABLE_STMTVTAB | Y | [SQLITE_ENABLE_STMTVTAB](https://sqlite.org/stmt.html) |
-| ENABLE_STAT4 | Y | [SQLITE_ENABLE_STAT4](https://sqlite.org/fileformat2.html#stat4tab) |
 
 > [!NOTE]
 > The `ENABLE_SESSION` trait also enables the `ENABLE_PREUPDATE_HOOK` trait.
