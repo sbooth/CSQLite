@@ -33,15 +33,15 @@ The `THREADSAFE_` traits select the [threading mode](https://sqlite.org/threadsa
 
 The SQLite default is `SQLITE_THREADSAFE=1` but the SQLite recommended value is `SQLITE_THREADSAFE=0`.
 
-### Single-thread Mode
+##### Single-thread Mode
 
 SQLite is unsafe to use in more than a single thread at once.
 
-### Multi-thread Mode
+##### Multi-thread Mode
 
 SQLite can be safely used by multiple threads provided that no single database connection nor any object derived from database connection, such as a prepared statement, is used in two or more threads at the same time.
 
-### Serialized Mode
+##### Serialized Mode
 
 SQLite can be safely used by multiple threads.
 
