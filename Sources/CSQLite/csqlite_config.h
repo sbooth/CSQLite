@@ -109,17 +109,21 @@
 
 /*
  ** Defaults that can be changed at runtime: the trait sets SQLite's default,
- ** which sqlite3_config(SQLITE_CONFIG_MEMSTATUS) or PRAGMA synchronous
- ** can still override.
+ ** which sqlite3_config(SQLITE_CONFIG_MEMSTATUS), PRAGMA synchronous, or
+ ** PRAGMA foreign_keys can still override.
  ** An explicit -D (e.g. via `swift build -Xcc`) takes precedence.
- ** See https://sqlite.org/compile.html#default_memstatus
- ** and https://sqlite.org/compile.html#default_wal_synchronous
+ ** See https://sqlite.org/compile.html#default_memstatus,
+ ** https://sqlite.org/compile.html#default_wal_synchronous,
+ ** and https://sqlite.org/compile.html#default_foreign_keys
  */
 #if defined(CSQLITE_TRAIT_DEFAULT_MEMSTATUS_0) && !defined(SQLITE_DEFAULT_MEMSTATUS)
 # define SQLITE_DEFAULT_MEMSTATUS 0
 #endif
 #if defined(CSQLITE_TRAIT_DEFAULT_WAL_SYNCHRONOUS_1) && !defined(SQLITE_DEFAULT_WAL_SYNCHRONOUS)
 # define SQLITE_DEFAULT_WAL_SYNCHRONOUS 1
+#endif
+#if defined(CSQLITE_TRAIT_DEFAULT_FOREIGN_KEYS_1) && !defined(SQLITE_DEFAULT_FOREIGN_KEYS)
+# define SQLITE_DEFAULT_FOREIGN_KEYS 1
 #endif
 
 /*

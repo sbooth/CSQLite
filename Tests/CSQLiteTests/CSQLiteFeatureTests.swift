@@ -13,6 +13,7 @@
  ** Basic tests of CSQLite features.
  */
 
+import Foundation
 import Testing
 @testable import CSQLite
 
@@ -178,6 +179,26 @@ import Testing
 	}
 #endif
 
+	@Test func defaultForeignKeys() {
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(":memory:", &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		#expect(sqlite3_exec(db, "create table parent(id integer primary key); create table child(parent_id references parent(id));", nil, nil, nil) == SQLITE_OK)
+
+		// Inserting a child without a parent violates the foreign key constraint
+#if swift(>=6.1) && DEFAULT_FOREIGN_KEYS_1
+		#expect(sqlite3_exec(db, "insert into child(parent_id) values (42);", nil, nil, nil) == SQLITE_CONSTRAINT)
+#else
+		#expect(sqlite3_exec(db, "insert into child(parent_id) values (42);", nil, nil, nil) == SQLITE_OK)
+#endif
+
+		// The default can be changed per connection
+		#expect(sqlite3_exec(db, "pragma foreign_keys = off;", nil, nil, nil) == SQLITE_OK)
+		#expect(sqlite3_exec(db, "insert into child(parent_id) values (43);", nil, nil, nil) == SQLITE_OK)
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
+
 #if swift(<6.1) || ENABLE_MATH_FUNCTIONS
 	@Test func mathFunctions() {
 		var db: OpaquePointer?
@@ -342,4 +363,25 @@ import Testing
 		#expect(sqlite3_close(db) == SQLITE_OK)
 	}
 #endif
+
+	@Test func memoryManagement() {
+		let url = FileManager.default.temporaryDirectory.appendingPathComponent("csqlite-\(UUID().uuidString).sqlite")
+		defer { try? FileManager.default.removeItem(at: url) }
+
+		var db: OpaquePointer?
+		#expect(sqlite3_open_v2(url.path, &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK)
+
+		// Fill the page cache with clean, unpinned pages
+		#expect(sqlite3_exec(db, "create table t1(a); with recursive r(i) as (select 1 union all select i+1 from r where i < 10000) insert into t1(a) select randomblob(200) from r;", nil, nil, nil) == SQLITE_OK)
+		#expect(sqlite3_exec(db, "select sum(length(a)) from t1;", nil, nil, nil) == SQLITE_OK)
+
+		// sqlite3_release_memory() is a no-op unless SQLITE_ENABLE_MEMORY_MANAGEMENT is defined
+#if swift(>=6.1) && ENABLE_MEMORY_MANAGEMENT
+		#expect(sqlite3_release_memory(Int32.max) > 0)
+#else
+		#expect(sqlite3_release_memory(Int32.max) == 0)
+#endif
+
+		#expect(sqlite3_close(db) == SQLITE_OK)
+	}
 }
