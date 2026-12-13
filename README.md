@@ -48,7 +48,7 @@ The SQLite default is `SQLITE_DQS=3` but the SQLite recommended value is `SQLITE
 
 #### Other Settings
 
-These traits set an SQLite option. Without them SQLite's default applies. The `DEFAULT_` options only set defaults, which can still be changed at runtime with `sqlite3_config(SQLITE_CONFIG_MEMSTATUS, …)`, `PRAGMA synchronous`, and `PRAGMA foreign_keys`.
+These traits set an SQLite option. Without them SQLite's default applies. The `DEFAULT_` options only set defaults, which can still be changed at runtime.
 
 | Package Trait | Default | Sets |
 | --- | :---: | --- |
@@ -72,13 +72,21 @@ By default CSQLite defines the following options, which restrict SQLite's behavi
 | LIKE_MATCHES_BLOBS | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
 | LIMIT_EXPR_DEPTH | [SQLITE_MAX_EXPR_DEPTH=0](https://sqlite.org/limits.html#max_expr_depth) |
 
-**Result subtypes.** With `SQLITE_STRICT_SUBTYPE=1`, an application-defined SQL function that calls `sqlite3_result_subtype()` raises an error unless it was registered with `SQLITE_RESULT_SUBTYPE`. Enable `ALLOW_NON_STRICT_SUBTYPE` if you use functions that set subtypes without that flag.
+##### Result subtypes
 
-**Omitted features.** `ENABLE_COLUMN_METADATA` enables `INCLUDE_DECLTYPE` since SQLite does not allow `SQLITE_OMIT_DECLTYPE` with `SQLITE_ENABLE_COLUMN_METADATA`. Without `INCLUDE_AUTOINIT`, `sqlite3_initialize()` must be called before using SQLite.
+With `SQLITE_STRICT_SUBTYPE=1`, an application-defined SQL function that calls `sqlite3_result_subtype()` raises an error unless it was registered with `SQLITE_RESULT_SUBTYPE`. Enable `ALLOW_NON_STRICT_SUBTYPE` if you use functions that set subtypes without that flag.
 
-**LIKE and GLOB on BLOBs.** With `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, `LIKE` and `GLOB` are always false when either operand is a BLOB. This lets the LIKE optimization scan an index once instead of twice. Enable `LIKE_MATCHES_BLOBS` if you need `LIKE` or `GLOB` to match BLOB values.
+##### Omitted features
 
-**Expression depth.** `SQLITE_MAX_EXPR_DEPTH=0` compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable `LIMIT_EXPR_DEPTH` if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
+`ENABLE_COLUMN_METADATA` enables `INCLUDE_DECLTYPE` since SQLite does not allow `SQLITE_OMIT_DECLTYPE` with `SQLITE_ENABLE_COLUMN_METADATA`. Without `INCLUDE_AUTOINIT`, `sqlite3_initialize()` must be called before using SQLite.
+
+##### LIKE and GLOB on BLOBs
+
+With `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, `LIKE` and `GLOB` are always false when either operand is a BLOB. This lets the LIKE optimization scan an index once instead of twice. Enable `LIKE_MATCHES_BLOBS` if you need `LIKE` or `GLOB` to match BLOB values.
+
+##### Expression depth
+
+`SQLITE_MAX_EXPR_DEPTH=0` compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable `LIMIT_EXPR_DEPTH` if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
 
 ### Features
 
