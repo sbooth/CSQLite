@@ -22,21 +22,18 @@ import PackageDescription
 let compileTimeOptions: [CSetting] = [
 	.define("SQLITE_CUSTOM_INCLUDE", to: "csqlite_config.h"),
 	// https://sqlite.org/compile.html#dqs
-	.define("CSQLITE_TRAIT_ALLOW_DQS_IN_DML", .when(traits: ["ALLOW_DQS_IN_DML"])),
 	.define("CSQLITE_TRAIT_ALLOW_DQS_IN_DDL", .when(traits: ["ALLOW_DQS_IN_DDL"])),
-	// https://sqlite.org/compile.html#threadsafe
-	.define("CSQLITE_TRAIT_THREADSAFE_MULTITHREAD", .when(traits: ["THREADSAFE_MULTITHREAD"])),
-	.define("CSQLITE_TRAIT_THREADSAFE_SERIALIZED", .when(traits: ["THREADSAFE_SERIALIZED"])),
+	.define("CSQLITE_TRAIT_ALLOW_DQS_IN_DML", .when(traits: ["ALLOW_DQS_IN_DML"])),
+	// https://sqlite.org/compile.html#strict_subtype
+	.define("CSQLITE_TRAIT_ALLOW_NON_STRICT_SUBTYPE", .when(traits: ["ALLOW_NON_STRICT_SUBTYPE"])),
+	// https://sqlite.org/compile.html#default_foreign_keys
+	.define("CSQLITE_TRAIT_DEFAULT_FOREIGN_KEYS_1", .when(traits: ["DEFAULT_FOREIGN_KEYS_1"])),
 	// https://sqlite.org/compile.html#default_memstatus
 	.define("CSQLITE_TRAIT_DEFAULT_MEMSTATUS_0", .when(traits: ["DEFAULT_MEMSTATUS_0"])),
 	// https://sqlite.org/compile.html#default_wal_synchronous
 	.define("CSQLITE_TRAIT_DEFAULT_WAL_SYNCHRONOUS_1", .when(traits: ["DEFAULT_WAL_SYNCHRONOUS_1"])),
-	// https://sqlite.org/compile.html#default_foreign_keys
-	.define("CSQLITE_TRAIT_DEFAULT_FOREIGN_KEYS_1", .when(traits: ["DEFAULT_FOREIGN_KEYS_1"])),
-	// https://sqlite.org/compile.html#like_doesnt_match_blobs
-	.define("CSQLITE_TRAIT_LIKE_MATCHES_BLOBS", .when(traits: ["LIKE_MATCHES_BLOBS"])),
-	// https://sqlite.org/limits.html#max_expr_depth
-	.define("CSQLITE_TRAIT_LIMIT_EXPR_DEPTH", .when(traits: ["LIMIT_EXPR_DEPTH"])),
+	// https://sqlite.org/compile.html#omit_autoinit
+	.define("CSQLITE_TRAIT_INCLUDE_AUTOINIT", .when(traits: ["INCLUDE_AUTOINIT"])),
 	// https://sqlite.org/compile.html#omit_decltype
 	.define("CSQLITE_TRAIT_INCLUDE_DECLTYPE", .when(traits: ["INCLUDE_DECLTYPE"])),
 	// https://sqlite.org/compile.html#omit_deprecated
@@ -45,12 +42,15 @@ let compileTimeOptions: [CSetting] = [
 	.define("CSQLITE_TRAIT_INCLUDE_PROGRESS_CALLBACK", .when(traits: ["INCLUDE_PROGRESS_CALLBACK"])),
 	// https://sqlite.org/compile.html#omit_shared_cache
 	.define("CSQLITE_TRAIT_INCLUDE_SHARED_CACHE", .when(traits: ["INCLUDE_SHARED_CACHE"])),
+	// https://sqlite.org/compile.html#like_doesnt_match_blobs
+	.define("CSQLITE_TRAIT_LIKE_MATCHES_BLOBS", .when(traits: ["LIKE_MATCHES_BLOBS"])),
+	// https://sqlite.org/limits.html#max_expr_depth
+	.define("CSQLITE_TRAIT_LIMIT_EXPR_DEPTH", .when(traits: ["LIMIT_EXPR_DEPTH"])),
+	// https://sqlite.org/compile.html#threadsafe
+	.define("CSQLITE_TRAIT_THREADSAFE_MULTITHREAD", .when(traits: ["THREADSAFE_MULTITHREAD"])),
+	.define("CSQLITE_TRAIT_THREADSAFE_SERIALIZED", .when(traits: ["THREADSAFE_SERIALIZED"])),
 	// https://sqlite.org/compile.html#use_alloca
 	.define("CSQLITE_TRAIT_USE_ALLOCA", .when(traits: ["USE_ALLOCA"])),
-	// https://sqlite.org/compile.html#omit_autoinit
-	.define("CSQLITE_TRAIT_INCLUDE_AUTOINIT", .when(traits: ["INCLUDE_AUTOINIT"])),
-	// https://sqlite.org/compile.html#strict_subtype
-	.define("CSQLITE_TRAIT_ALLOW_NON_STRICT_SUBTYPE", .when(traits: ["ALLOW_NON_STRICT_SUBTYPE"])),
 ]
 
 /// Platform configuration
@@ -105,12 +105,12 @@ let features: [CSetting] = [
 	.define("SQLITE_ENABLE_SESSION", .when(traits: ["ENABLE_SESSION"])),
 	// https://sqlite.org/c3ref/snapshot.html
 	.define("SQLITE_ENABLE_SNAPSHOT", .when(traits: ["ENABLE_SNAPSHOT"])),
+	// https://sqlite.org/fileformat2.html#stat4tab
+	.define("SQLITE_ENABLE_STAT4", .when(traits: ["ENABLE_STAT4"])),
 	// https://sqlite.org/c3ref/stmt_scanstatus.html
 	.define("SQLITE_ENABLE_STMT_SCANSTATUS", .when(traits: ["ENABLE_STMT_SCANSTATUS"])),
 	// https://sqlite.org/stmt.html
 	.define("SQLITE_ENABLE_STMTVTAB", .when(traits: ["ENABLE_STMTVTAB"])),
-	// https://sqlite.org/fileformat2.html#stat4tab
-	.define("SQLITE_ENABLE_STAT4", .when(traits: ["ENABLE_STAT4"])),
 ]
 
 let package = Package(
@@ -126,20 +126,20 @@ let package = Package(
 	traits: [
 		// Compile-time options
 		.trait(
-			name: "ALLOW_DQS_IN_DML",
-			description: "Allow double-quoted string literals in DML statements by default (SQLITE_DBCONFIG_DQS_DML)"
-		),
-		.trait(
 			name: "ALLOW_DQS_IN_DDL",
 			description: "Allow double-quoted string literals in DDL statements by default (SQLITE_DBCONFIG_DQS_DDL)"
 		),
 		.trait(
-			name: "THREADSAFE_MULTITHREAD",
-			description: "The library may be safely used from multiple threads but individual database connections can only be used by a single thread at a time (SQLITE_THREADSAFE=2)"
+			name: "ALLOW_DQS_IN_DML",
+			description: "Allow double-quoted string literals in DML statements by default (SQLITE_DBCONFIG_DQS_DML)"
 		),
 		.trait(
-			name: "THREADSAFE_SERIALIZED",
-			description: "The library may be safely used from multiple threads (SQLITE_THREADSAFE=1)"
+			name: "ALLOW_NON_STRICT_SUBTYPE",
+			description: "Allow application-defined SQL functions not registered with the SQLITE_RESULT_SUBTYPE property to invoke sqlite3_result_subtype. Without this trait SQLITE_STRICT_SUBTYPE=1"
+		),
+		.trait(
+			name: "DEFAULT_FOREIGN_KEYS_1",
+			description: "Enforce foreign key constraints by default"
 		),
 		.trait(
 			name: "DEFAULT_MEMSTATUS_0",
@@ -150,16 +150,8 @@ let package = Package(
 			description: "Use synchronous=NORMAL in WAL mode by default"
 		),
 		.trait(
-			name: "DEFAULT_FOREIGN_KEYS_1",
-			description: "Enforce foreign key constraints by default"
-		),
-		.trait(
-			name: "LIKE_MATCHES_BLOBS",
-			description: "Allow BLOB operands to LIKE and GLOB operators. Without this trait SQLITE_LIKE_DOESNT_MATCH_BLOBS is defined"
-		),
-		.trait(
-			name: "LIMIT_EXPR_DEPTH",
-			description: "Enable checking of the expression tree depth (default SQLITE_MAX_EXPR_DEPTH). Without this trait SQLITE_MAX_EXPR_DEPTH=0"
+			name: "INCLUDE_AUTOINIT",
+			description: "Include automatic library initialization. Without this trait SQLITE_OMIT_AUTOINIT is defined"
 		),
 		.trait(
 			name: "INCLUDE_DECLTYPE",
@@ -178,16 +170,24 @@ let package = Package(
 			description: "Include shared cache support. Without this trait SQLITE_OMIT_SHARED_CACHE is defined"
 		),
 		.trait(
+			name: "LIKE_MATCHES_BLOBS",
+			description: "Allow BLOB operands to LIKE and GLOB operators. Without this trait SQLITE_LIKE_DOESNT_MATCH_BLOBS is defined"
+		),
+		.trait(
+			name: "LIMIT_EXPR_DEPTH",
+			description: "Enable checking of the expression tree depth (default SQLITE_MAX_EXPR_DEPTH). Without this trait SQLITE_MAX_EXPR_DEPTH=0"
+		),
+		.trait(
+			name: "THREADSAFE_MULTITHREAD",
+			description: "The library may be safely used from multiple threads but individual database connections can only be used by a single thread at a time (SQLITE_THREADSAFE=2)"
+		),
+		.trait(
+			name: "THREADSAFE_SERIALIZED",
+			description: "The library may be safely used from multiple threads (SQLITE_THREADSAFE=1)"
+		),
+		.trait(
 			name: "USE_ALLOCA",
 			description: "Use alloca to dynamically allocate temporary stack space"
-		),
-		.trait(
-			name: "INCLUDE_AUTOINIT",
-			description: "Include automatic library initialization. Without this trait SQLITE_OMIT_AUTOINIT is defined"
-		),
-		.trait(
-			name: "ALLOW_NON_STRICT_SUBTYPE",
-			description: "Allow application-defined SQL functions not registered with the SQLITE_RESULT_SUBTYPE property to invoke sqlite3_result_subtype. Without this trait SQLITE_STRICT_SUBTYPE=1"
 		),
 		// Features
 		.trait(
@@ -261,16 +261,16 @@ let package = Package(
 			description: "Enables support for database snapshots"
 		),
 		.trait(
+			name: "ENABLE_STAT4",
+			description: "Enables the sqlite_stat4 table"
+		),
+		.trait(
 			name: "ENABLE_STMT_SCANSTATUS",
 			description: "Enables the sqlite3_stmt_scanstatus() interfaces for query performance statistics. Not recommended for production builds because of the run-time cost"
 		),
 		.trait(
 			name: "ENABLE_STMTVTAB",
 			description: "Enables the sqlite_stmt virtual table"
-		),
-		.trait(
-			name: "ENABLE_STAT4",
-			description: "Enables the sqlite_stat4 table"
 		),
 		// Default traits
 		.default(enabledTraits: [
@@ -282,8 +282,8 @@ let package = Package(
 			"ENABLE_PERCENTILE",
 			"ENABLE_RTREE",
 			"ENABLE_SNAPSHOT",
-			"ENABLE_STMTVTAB",
 			"ENABLE_STAT4",
+			"ENABLE_STMTVTAB",
 		]),
 	],
 	targets: [
