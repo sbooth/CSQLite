@@ -48,12 +48,13 @@ The SQLite default is `SQLITE_DQS=3` but the SQLite recommended value is `SQLITE
 
 #### Other Settings
 
-These traits set an SQLite option. Without them SQLite's default applies. The two `DEFAULT_` options only set defaults, which can still be changed at runtime with `sqlite3_config(SQLITE_CONFIG_MEMSTATUS, …)` and `PRAGMA synchronous`.
+These traits set an SQLite option. Without them SQLite's default applies. The `DEFAULT_` options only set defaults, which can still be changed at runtime with `sqlite3_config(SQLITE_CONFIG_MEMSTATUS, …)`, `PRAGMA synchronous`, and `PRAGMA foreign_keys`.
 
 | Package Trait | Default | Sets |
 | --- | :---: | --- |
 | DEFAULT_MEMSTATUS_0 | Y | [SQLITE_DEFAULT_MEMSTATUS=0](https://sqlite.org/compile.html#default_memstatus) |
 | DEFAULT_WAL_SYNCHRONOUS_1 | Y | [SQLITE_DEFAULT_WAL_SYNCHRONOUS=1](https://sqlite.org/compile.html#default_wal_synchronous) |
+| DEFAULT_FOREIGN_KEYS_1 | | [SQLITE_DEFAULT_FOREIGN_KEYS=1](https://sqlite.org/compile.html#default_foreign_keys) |
 | USE_ALLOCA | | [SQLITE_USE_ALLOCA](https://sqlite.org/compile.html#use_alloca) |
 
 #### Restrictions and Omitted Features
@@ -94,6 +95,7 @@ The following traits enable commonly-used SQLite features by defining the corres
 | ENABLE_FTS5 | Y | [SQLITE_ENABLE_FTS5](https://sqlite.org/fts5.html) |
 | ENABLE_GEOPOLY | | [SQLITE_ENABLE_GEOPOLY](https://sqlite.org/geopoly.html) |
 | ENABLE_MATH_FUNCTIONS | Y | [SQLITE_ENABLE_MATH_FUNCTIONS](https://sqlite.org/lang_mathfunc.html) |
+| ENABLE_MEMORY_MANAGEMENT | | [SQLITE_ENABLE_MEMORY_MANAGEMENT](https://sqlite.org/c3ref/release_memory.html) |
 | ENABLE_NORMALIZE | | [SQLITE_ENABLE_NORMALIZE](https://sqlite.org/c3ref/expanded_sql.html) |
 | ENABLE_PERCENTILE | Y | [SQLITE_ENABLE_PERCENTILE](https://sqlite.org/percentile.html) |
 | ENABLE_PREUPDATE_HOOK | | [SQLITE_ENABLE_PREUPDATE_HOOK](https://sqlite.org/c3ref/preupdate_blobwrite.html) |

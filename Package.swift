@@ -31,6 +31,8 @@ let compileTimeOptions: [CSetting] = [
 	.define("CSQLITE_TRAIT_DEFAULT_MEMSTATUS_0", .when(traits: ["DEFAULT_MEMSTATUS_0"])),
 	// https://sqlite.org/compile.html#default_wal_synchronous
 	.define("CSQLITE_TRAIT_DEFAULT_WAL_SYNCHRONOUS_1", .when(traits: ["DEFAULT_WAL_SYNCHRONOUS_1"])),
+	// https://sqlite.org/compile.html#default_foreign_keys
+	.define("CSQLITE_TRAIT_DEFAULT_FOREIGN_KEYS_1", .when(traits: ["DEFAULT_FOREIGN_KEYS_1"])),
 	// https://sqlite.org/compile.html#like_doesnt_match_blobs
 	.define("CSQLITE_TRAIT_LIKE_MATCHES_BLOBS", .when(traits: ["LIKE_MATCHES_BLOBS"])),
 	// https://sqlite.org/limits.html#max_expr_depth
@@ -89,6 +91,8 @@ let features: [CSetting] = [
 //	.define("SQLITE_ENABLE_ICU", .when(traits: ["ENABLE_ICU"])),
 	// https://sqlite.org/lang_mathfunc.html
 	.define("SQLITE_ENABLE_MATH_FUNCTIONS", .when(traits: ["ENABLE_MATH_FUNCTIONS"])),
+	// https://sqlite.org/c3ref/release_memory.html
+	.define("SQLITE_ENABLE_MEMORY_MANAGEMENT", .when(traits: ["ENABLE_MEMORY_MANAGEMENT"])),
 	// https://sqlite.org/c3ref/expanded_sql.html
 	.define("SQLITE_ENABLE_NORMALIZE", .when(traits: ["ENABLE_NORMALIZE"])),
 	// https://sqlite.org/percentile.html
@@ -144,6 +148,10 @@ let package = Package(
 		.trait(
 			name: "DEFAULT_WAL_SYNCHRONOUS_1",
 			description: "Use synchronous=NORMAL in WAL mode by default"
+		),
+		.trait(
+			name: "DEFAULT_FOREIGN_KEYS_1",
+			description: "Enforce foreign key constraints by default"
 		),
 		.trait(
 			name: "LIKE_MATCHES_BLOBS",
@@ -220,6 +228,10 @@ let package = Package(
 		.trait(
 			name: "ENABLE_MATH_FUNCTIONS",
 			description: "Enables the built-in SQL math functions"
+		),
+		.trait(
+			name: "ENABLE_MEMORY_MANAGEMENT",
+			description: "Enables sqlite3_release_memory() to free memory held by the page cache"
 		),
 		.trait(
 			name: "ENABLE_NORMALIZE",
