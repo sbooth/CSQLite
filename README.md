@@ -33,6 +33,18 @@ The `THREADSAFE_` traits select the [threading mode](https://sqlite.org/threadsa
 
 The SQLite default is `SQLITE_THREADSAFE=1` but the SQLite recommended value is `SQLITE_THREADSAFE=0`.
 
+### Single-thread Mode
+
+SQLite is unsafe to use in more than a single thread at once.
+
+### Multi-thread Mode
+
+SQLite can be safely used by multiple threads provided that no single database connection nor any object derived from database connection, such as a prepared statement, is used in two or more threads at the same time.
+
+### Serialized Mode
+
+SQLite can be safely used by multiple threads.
+
 #### [Double-Quoted Strings](https://sqlite.org/quirks.html#dblquote)
 
 The `ALLOW_DQS_IN_DML` and `ALLOW_DQS_IN_DDL` traits allow double-quoted string literals in DML and DDL statements, respectively. Each sets one bit of [SQLITE_DQS](https://sqlite.org/compile.html#dqs).
@@ -72,11 +84,11 @@ By default CSQLite defines the following options, which restrict SQLite's behavi
 | LIKE_MATCHES_BLOBS | [SQLITE_LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs) |
 | LIMIT_EXPR_DEPTH | [SQLITE_MAX_EXPR_DEPTH=0](https://sqlite.org/limits.html#max_expr_depth) |
 
-##### Result subtypes
+##### Result Subtypes
 
 With `SQLITE_STRICT_SUBTYPE=1`, an application-defined SQL function that calls `sqlite3_result_subtype()` raises an error unless it was registered with `SQLITE_RESULT_SUBTYPE`. Enable `ALLOW_NON_STRICT_SUBTYPE` if you use functions that set subtypes without that flag.
 
-##### Omitted features
+##### Omitted Features
 
 `ENABLE_COLUMN_METADATA` enables `INCLUDE_DECLTYPE` since SQLite does not allow `SQLITE_OMIT_DECLTYPE` with `SQLITE_ENABLE_COLUMN_METADATA`. Without `INCLUDE_AUTOINIT`, `sqlite3_initialize()` must be called before using SQLite.
 
@@ -84,7 +96,7 @@ With `SQLITE_STRICT_SUBTYPE=1`, an application-defined SQL function that calls `
 
 With `SQLITE_LIKE_DOESNT_MATCH_BLOBS`, `LIKE` and `GLOB` are always false when either operand is a BLOB. This lets the LIKE optimization scan an index once instead of twice. Enable `LIKE_MATCHES_BLOBS` if you need `LIKE` or `GLOB` to match BLOB values.
 
-##### Expression depth
+##### Expression Depth
 
 `SQLITE_MAX_EXPR_DEPTH=0` compiles out expression depth checking and makes `sqlite3_limit(db, SQLITE_LIMIT_EXPR_DEPTH, n)` a no-op. Enable `LIMIT_EXPR_DEPTH` if you execute untrusted SQL and want to limit expression depth to guard against stack overflow.
 
