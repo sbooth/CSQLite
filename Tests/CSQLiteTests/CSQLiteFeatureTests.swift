@@ -365,7 +365,13 @@ import Testing
 #endif
 
 	@Test func memoryManagement() {
-		let url = FileManager.default.temporaryDirectory.appendingPathComponent("csqlite-\(UUID().uuidString).sqlite")
+#if os(WASI)
+		// The WASI runtime exposes only some host directories, which may not include the temporary directory
+		let directory = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+#else
+		let directory = FileManager.default.temporaryDirectory
+#endif
+		let url = directory.appendingPathComponent("csqlite-\(UUID().uuidString).sqlite")
 		defer { try? FileManager.default.removeItem(at: url) }
 
 		var db: OpaquePointer?
